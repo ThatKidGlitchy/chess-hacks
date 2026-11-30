@@ -51,9 +51,9 @@
   }
 
   const CHESSHELPER_BASES = [
-    'https://raw.githubusercontent.com/ThatKidGlitchy/chess-engines/main/chesshelper/themes/',
+    'https://fastly.jsdelivr.net/gh/ThatKidGlitchy/chess-engines@main/chesshelper/themes/',
     'https://cdn.jsdelivr.net/gh/ThatKidGlitchy/chess-engines@main/chesshelper/themes/',
-    'https://fastly.jsdelivr.net/gh/ThatKidGlitchy/chess-engines@main/chesshelper/themes/'
+    'https://raw.githubusercontent.com/ThatKidGlitchy/chess-engines/main/chesshelper/themes/'
   ];
   const CHESSHELPER_STORAGE = 'ch-chesshelper-theme';
   const CHESSHELPER_THEMES = [
@@ -253,8 +253,6 @@
     .ch-btn { padding:10px; border-radius:12px; border:1px solid rgba(255,255,255,0.05); background:rgba(255,255,255,0.05); color:#fff; font-family:var(--ch-font); font-size:13px; font-weight:600; cursor:pointer; transition:.2s; }
     .ch-btn-primary { background:var(--ch-accent); color:#121212; border:none; }
     .ch-btn-primary:hover { background:var(--ch-accent-hover); }
-    #ch-voice-test:hover, #ch-streamer-reset:hover { background:rgba(255,255,255,0.12) !important; color:#fff !important; border-color:rgba(255,255,255,0.2) !important; }
-    #ch-voice-test:active, #ch-streamer-reset:active { transform:scale(0.97); background:rgba(255,255,255,0.18) !important; transition:all .05s !important; }
     .ch-depth-row { display:flex; align-items:center; gap:10px; }
     .ch-depth-label { font-size:13px; color:#fff; font-weight:500; white-space:nowrap; }
     .ch-depth-val { font-size:13px; color:var(--ch-accent); font-weight:700; min-width:20px; text-align:center; }
@@ -344,12 +342,11 @@
     .ch-premade-tile.active { background:rgba(129,182,76,0.15); border-color:var(--ch-accent); }
     .ch-premade-tile img { width:40px; height:40px; pointer-events:none; }
     .ch-premade-tile .ch-premade-name { font-size:10px; color:rgba(255,255,255,0.7); text-align:center; line-height:1.2; word-break:break-word; font-family:var(--ch-font); }
-    .ch-themes-grid { display:grid; grid-template-columns:repeat(6,1fr); gap:8px 4px; max-height:160px; overflow-y:auto; scrollbar-width:thin; scrollbar-color:rgba(255,255,255,0.2) transparent; padding-right:2px; font-family:var(--ch-font); }
-    .ch-theme-tile { display:flex; flex-direction:column; gap:3px; cursor:pointer; font-family:var(--ch-font); background:transparent; border:0; padding:0; min-width:0; }
-    .ch-theme-swatch { aspect-ratio:1; border:1px solid rgba(255,255,255,0.08); border-radius:6px; background-size:cover; background-position:center; transition:.15s; }
-    .ch-theme-tile:hover .ch-theme-swatch { border-color:var(--ch-accent); transform:translateY(-1px); }
-    .ch-theme-tile.active .ch-theme-swatch { border-color:var(--ch-accent); box-shadow:0 0 0 2px var(--ch-accent) inset; }
-    .ch-theme-tile .ch-theme-name { font-size:9px; font-weight:600; text-align:center; line-height:1.15; color:#fff; word-break:break-word; pointer-events:none; }
+    .ch-themes-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:6px; max-height:300px; overflow-y:auto; scrollbar-width:thin; scrollbar-color:rgba(255,255,255,0.2) transparent; padding-right:2px; font-family:var(--ch-font); }
+    .ch-theme-tile { position:relative; border:1px solid rgba(255,255,255,0.08); border-radius:8px; cursor:pointer; overflow:hidden; aspect-ratio:1; display:flex; align-items:flex-end; justify-content:center; padding:4px; transition:.15s; font-family:var(--ch-font); background-size:cover; background-position:center; }
+    .ch-theme-tile:hover { border-color:var(--ch-accent); transform:translateY(-1px); }
+    .ch-theme-tile.active { border-color:var(--ch-accent); box-shadow:0 0 0 2px var(--ch-accent) inset; }
+    .ch-theme-tile .ch-theme-name { font-size:10px; font-weight:600; text-align:center; line-height:1.15; padding:3px 4px; border-radius:4px; background:rgba(0,0,0,0.45); backdrop-filter:blur(2px); pointer-events:none; max-width:100%; word-break:break-word; }
     .ch-premade-empty { font-family:var(--ch-font); }
     .ch-section-head { font-size:10px; font-weight:700; color:rgba(255,255,255,0.4); letter-spacing:1.5px; text-transform:uppercase; padding:4px 0 2px; border-bottom:1px solid rgba(255,255,255,0.06); margin-bottom:2px; }
     .ch-section-head:not(:first-child) { margin-top:6px; }
@@ -495,38 +492,7 @@
   let uiHidden = false;
   let persistSettings = localStorage.getItem('ch-persist') !== '0';
   const DEPTH_ELO_TABLE = [null, 1500, 1700, 1900, 2100, 2300, 2500, 2700, 2850, 2950, 3050, 3100, 3150, 3200, 3250, 3300, 3350, 3400, 3430, 3460, 3490, 3510, 3530, 3550, 3600];
-  function _scaleEloTable(peak, offsetAtMax, maxD) {
-    const t = [null];
-    for (let d = 1; d <= maxD; d++) {
-      const frac = d / 24;
-      const base = DEPTH_ELO_TABLE[Math.min(d, 24)] || 3600;
-      const shift = Math.round(offsetAtMax * frac / 10) * 10;
-      t.push(Math.min(peak, base - shift));
-    }
-    return t;
-  }
-  const ENGINE_DEPTH_ELO = {
-    sf18:       _scaleEloTable(3600,   5, 24),
-    sf17:       _scaleEloTable(3590,  10, 24),
-    sf16:       _scaleEloTable(3570,  30, 24),
-    sf15:       _scaleEloTable(3570,  30, 24),
-    sf14:       _scaleEloTable(3500, 100, 24),
-    sf13:       _scaleEloTable(3490, 110, 24),
-    sf12:       _scaleEloTable(3470, 130, 24),
-    sf11:       _scaleEloTable(3430, 170, 24),
-    sf10:       _scaleEloTable(3410, 190, 24),
-    sf9:        [null, 1400, 1600, 1800, 2000, 2200, 2400, 2550, 2700, 2800, 2900, 2970, 3030, 3080, 3130, 3170, 3210, 3250, 3280, 3310, 3340, 3360, 3380, 3400, 3400],
-    sf8:        _scaleEloTable(3330, 270, 24),
-    lozza11:    _scaleEloTable(2800,  800, 12),
-    garbochess: _scaleEloTable(2400, 1200, 12),
-    p4wn:       _scaleEloTable(1700, 1900,  4)
-  };
-  function depthToElo(d, engineKey) {
-    const key = engineKey || currentEngine;
-    const table = (ENGINE_DEPTH_ELO && ENGINE_DEPTH_ELO[key]) || DEPTH_ELO_TABLE;
-    const cap = table.length - 1;
-    return table[Math.max(1, Math.min(cap, d|0))] || table[cap] || 3200;
-  }
+  function depthToElo(d) { return DEPTH_ELO_TABLE[Math.max(1, Math.min(24, d|0))] || 3200; }
 
   const LANGS = {
     en: {
@@ -625,44 +591,6 @@
   function t(key) {
     const L = (currentLang && LANGS[currentLang]) || LANGS.en;
     return L[key] != null ? L[key] : (LANGS.en[key] != null ? LANGS.en[key] : key);
-  }
-  function tEsc(key) {
-    return String(t(key)).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
-  }
-  function sanitizeChangelogBullet(html) {
-    const tpl = document.createElement('template');
-    tpl.innerHTML = String(html);
-    const walk = node => {
-      const kids = Array.from(node.childNodes);
-      for (const n of kids) {
-        if (n.nodeType === 3) continue;
-        if (n.nodeType !== 1) { n.remove(); continue; }
-        const tag = n.tagName.toLowerCase();
-        if (tag === 'b' || tag === 'strong') {
-          for (const a of Array.from(n.attributes)) n.removeAttribute(a.name);
-          walk(n);
-        } else if (tag === 'a') {
-          const href = n.getAttribute('href') || '';
-          const ok = /^https?:\/\//i.test(href);
-          for (const a of Array.from(n.attributes)) n.removeAttribute(a.name);
-          if (ok) {
-            n.setAttribute('href', href);
-            n.setAttribute('target', '_blank');
-            n.setAttribute('rel', 'noopener noreferrer');
-            n.setAttribute('style', 'color:var(--ch-accent);text-decoration:underline;');
-            walk(n);
-          } else {
-            const txt = document.createTextNode(n.textContent);
-            n.replaceWith(txt);
-          }
-        } else {
-          const txt = document.createTextNode(n.textContent);
-          n.replaceWith(txt);
-        }
-      }
-    };
-    walk(tpl.content);
-    return tpl.innerHTML;
   }
   function tf(key, params) {
     let s = t(key);
@@ -790,8 +718,7 @@
         bubblePos: {
           x: ox,
           y: oy
-        },
-        panelVisible: !!(wrap && wrap.classList.contains('visible'))
+        }
       }));
     } catch {}
   }
@@ -1516,40 +1443,11 @@
       if (!hasGameHash && !hasMoveList && !hasClock) return false;
       return true;
     }
-    const sel = '.game-setup-component, .bot-selection-component, [class*="game-setup"], [class*="bot-selection"], .selection-menu-personalities, .board-modal-container-component, .game-over-modal-content, .quickpair-component, .quickpair-ui, .pool-component, .vs-computer-component, .vs-players-component, .create-game-component, .new-game-component, [class*="quickpair"], [class*="lobby-component"], [class*="pairing-component"], [class*="new-game"], [class*="game-over"], [class*="post-game"], [class*="searching-for-opponent"], [class*="match-maker"], [class*="matchmaker"], [class*="waiting-"]';
+    const sel = '.game-setup-component, .bot-selection-component, [class*="game-setup"], [class*="bot-selection"], .selection-menu-personalities, .board-modal-container-component, .game-over-modal-content';
     const el = document.querySelector(sel);
     if (el && el.offsetParent !== null) return false;
     return true;
   }
-  function isAnalysisPage() {
-    try {
-      const p = (location.pathname || '').toLowerCase();
-      return /^\/analysis(\b|\/|-)/.test(p) || /^\/review(\b|\/)/.test(p);
-    } catch { return false; }
-  }
-  let _preGameFenStable = '';
-  let _preGameFenCheckedAt = 0;
-  function canShowArrows() {
-    if (isAnalysisPage()) return false;
-    if (!gameInProgress()) {
-      try {
-        const b = getBoard();
-        const fen = b && b.game && b.game.getFEN ? b.game.getFEN() : null;
-        const now = Date.now();
-        if (fen && fen !== _preGameFenStable) {
-          _preGameFenStable = fen;
-          _preGameFenCheckedAt = now;
-          return false;
-        }
-        if (fen && now - _preGameFenCheckedAt < 800) return false;
-      } catch {}
-    }
-    return true;
-  }
-  function canAutoplay() {
-    return !isAnalysisPage() && gameInProgress() && inActiveGame();
-  }
-  function canAutoAct() { return canShowArrows(); }
   function isMyTurn() {
     if (IS_CHESSKID) {
       const wClock = document.querySelector('.fastchess-clock.-color-white');
@@ -1683,85 +1581,49 @@
     return parts[0] + ' ' + (parts[1] || 'w');
   }
   let sfWorker = null, sfReady = false, sfCurrentMultiPV = 1;
-
-  const ENGINE_HASHES = {
-    'https://cdn.jsdelivr.net/gh/ThatKidGlitchy/chess-engines@v1/stockfish/19/stockfish.js': 'ccb130d7ff29408531c47d859a49f91d59d4f482d05a53eb1a3231a4f624c91a',
-    'https://cdn.jsdelivr.net/gh/ThatKidGlitchy/chess-engines@v1/stockfish/19/stockfish.wasm': 'ee4f115bdb2d32cadf96cada104a05b5ec257d7ad6f57582190b49bc71f096de',
-    'https://cdn.jsdelivr.net/gh/ThatKidGlitchy/chess-engines@v1/stockfish/19/stockfish.asm.js': 'c07dad9a00a89f4b1dcba3971d58d8078715556eac0212368e4aab510e1e27c9',
-    'https://cdn.jsdelivr.net/gh/ThatKidGlitchy/chess-engines@v1/stockfish/18/stockfish.js': '5243fd9b276cab7dfe3ad1d43ab9ead73568fac76468c614242977a210c4a391',
-    'https://cdn.jsdelivr.net/gh/ThatKidGlitchy/chess-engines@v1/stockfish/18/stockfish.wasm': 'a8fbc05ec6920b56d7485826dcb02c5ffd2826bcbf751cf973046f237a9096f1',
-    'https://cdn.jsdelivr.net/gh/ThatKidGlitchy/chess-engines@v1/stockfish/18/stockfish.asm.js': '5c3b0998ca263baa8da83d3ec6ff154db461f3531e45840e5ba7ad28f806427c',
-    'https://cdn.jsdelivr.net/gh/ThatKidGlitchy/chess-engines@v1/stockfish/17/stockfish.js': '1c8265e52fdaef797684b4979b42c5dcfe0350df3e11a87e48e4ec5f86e0ca5c',
-    'https://cdn.jsdelivr.net/gh/ThatKidGlitchy/chess-engines@v1/stockfish/17/stockfish.wasm': '7ca31bedd166148931a1cc84dbd8dd9cf001744e9994caf23a3c6ff4988d7086',
-    'https://cdn.jsdelivr.net/gh/ThatKidGlitchy/chess-engines@v1/stockfish/17/stockfish.asm.js': '3651fc70f951d14fdc90f7497941ab62d59c9e70b967a451a69f92b3a3f377f0',
-    'https://cdn.jsdelivr.net/gh/ThatKidGlitchy/chess-engines@v1/stockfish/16/stockfish.js': 'e2958bb89fc6ee0faedde87284bbb7e14da2ab224f06ca1bd82e62eaca87d00b',
-    'https://cdn.jsdelivr.net/gh/ThatKidGlitchy/chess-engines@v1/stockfish/16/stockfish.wasm': 'a7acf7f20cb81d755b39b3dd42a4bdfd6e8c8d3d203d9fbdc525e40e1f68df08',
-    'https://cdn.jsdelivr.net/gh/ThatKidGlitchy/chess-engines@v1/stockfish/11/stockfish.js': 'b203c697e523cc7b336c7ae3fe5057849a63c2c96f385a889512e21bc85d2003',
-    'https://cdn.jsdelivr.net/gh/ThatKidGlitchy/chess-engines@v1/stockfish/11/stockfish.wasm': 'e5f1deb483cc28bcf4dff5d3cb9abb9aee697c1fe174c60d1c5cc476da76cae8',
-    'https://cdn.jsdelivr.net/gh/ThatKidGlitchy/chess-engines@v1/stockfish/11/stockfish.asm.js': '0f2a97f09805198135a87cc4e1d317096446c410af82dfbd5124627f34d5d6f5',
-    'https://cdn.jsdelivr.net/gh/ThatKidGlitchy/chess-engines@v1/stockfish/10/stockfish.asm.js': '90e3c0639d41282e6f4cc99c3d3eb0afb67c27910d6d7546cd4f1803134258e4',
-    'https://cdn.jsdelivr.net/gh/ThatKidGlitchy/chess-engines@v1/stockfish/8/stockfish.js': '402807d5a022f37c63cefa9f7d1c24ec6cae84c496035aa28f82d883981081f9',
-    'https://cdn.jsdelivr.net/gh/ThatKidGlitchy/chess-engines@v1/lozza/11/lozza.js': 'd1faf3c5c2a1add4e93c73615dc9d1df5983b3933d8d740e0efb11f838fbd741',
-    'https://cdn.jsdelivr.net/gh/ThatKidGlitchy/chess-engines@v1.1.0/garbochess/1/garbochess.js': 'd7935a8bff0572615b14dae6b6d40169431e7e5627e499fcb10139a6bda47e16',
-    'https://cdn.jsdelivr.net/gh/ThatKidGlitchy/chess-engines@v1.1.0/p4wn/1/p4wn.js': 'd2e8939d15be88e02326afffe7870719bd5a540fd7d2f0ff3c168eb593324de8',
-  };
-  async function sha256Hex(buf) {
-    const h = await crypto.subtle.digest('SHA-256', buf);
-    const b = new Uint8Array(h);
-    let s = '';
-    for (let i = 0; i < b.length; i++) s += b[i].toString(16).padStart(2, '0');
-    return s;
-  }
-  async function verifyEngineBytes(url, buf) {
-    const expected = ENGINE_HASHES[url];
-    if (!expected) {
-      throw new Error('[Chess Assist] no pinned SHA-256 for ' + url + ' — refusing to load');
-    }
-    const actual = await sha256Hex(buf);
-    if (actual.toLowerCase() !== expected.toLowerCase()) {
-      throw new Error('SHA-256 mismatch for ' + url + ' (expected ' + expected + ', got ' + actual + ')');
-    }
-  }
+  let sfWorkerUrl = null;
 
   const ENGINES = {
     sf19: {
       label: 'Stockfish 19',
       kind: 'wasm',
       maxDepth: 24,
-      jsUrl: 'https://cdn.jsdelivr.net/gh/ThatKidGlitchy/chess-engines@v1/stockfish/19/stockfish.js',
-      wasmUrl: 'https://cdn.jsdelivr.net/gh/ThatKidGlitchy/chess-engines@v1/stockfish/19/stockfish.wasm',
+      jsUrl:     'https://cdn.jsdelivr.net/gh/ThatKidGlitchy/chess-engines@main/stockfish/19/stockfish-lite-single.js',
+      wasmUrl:   'https://cdn.jsdelivr.net/gh/ThatKidGlitchy/chess-engines@main/stockfish/19/stockfish-lite-single.wasm',
+      fallbackJsUrl:   'https://cdn.jsdelivr.net/gh/ThatKidGlitchy/chess-engines@v1/stockfish/19/stockfish.js',
+      fallbackWasmUrl: 'https://cdn.jsdelivr.net/gh/ThatKidGlitchy/chess-engines@v1/stockfish/19/stockfish.wasm',
       asmUrl: 'https://cdn.jsdelivr.net/gh/ThatKidGlitchy/chess-engines@v1/stockfish/19/stockfish.asm.js'
     },
     sf18: {
       label: 'Stockfish 18',
       kind: 'wasm',
       maxDepth: 24,
-      jsUrl: 'https://cdn.jsdelivr.net/gh/ThatKidGlitchy/chess-engines@v1/stockfish/18/stockfish.js',
+      jsUrl:   'https://cdn.jsdelivr.net/gh/ThatKidGlitchy/chess-engines@v1/stockfish/18/stockfish.js',
       wasmUrl: 'https://cdn.jsdelivr.net/gh/ThatKidGlitchy/chess-engines@v1/stockfish/18/stockfish.wasm',
-      asmUrl: 'https://cdn.jsdelivr.net/gh/ThatKidGlitchy/chess-engines@v1/stockfish/18/stockfish.asm.js'
+      asmUrl:  'https://cdn.jsdelivr.net/gh/ThatKidGlitchy/chess-engines@v1/stockfish/18/stockfish.asm.js'
     },
     sf17: {
       label: 'Stockfish 17',
       kind: 'wasm',
       maxDepth: 24,
-      jsUrl: 'https://cdn.jsdelivr.net/gh/ThatKidGlitchy/chess-engines@v1/stockfish/17/stockfish.js',
+      jsUrl:   'https://cdn.jsdelivr.net/gh/ThatKidGlitchy/chess-engines@v1/stockfish/17/stockfish.js',
       wasmUrl: 'https://cdn.jsdelivr.net/gh/ThatKidGlitchy/chess-engines@v1/stockfish/17/stockfish.wasm',
-      asmUrl: 'https://cdn.jsdelivr.net/gh/ThatKidGlitchy/chess-engines@v1/stockfish/17/stockfish.asm.js'
+      asmUrl:  'https://cdn.jsdelivr.net/gh/ThatKidGlitchy/chess-engines@v1/stockfish/17/stockfish.asm.js'
     },
     sf16: {
       label: 'Stockfish 16',
       kind: 'wasm',
       maxDepth: 24,
-      jsUrl: 'https://cdn.jsdelivr.net/gh/ThatKidGlitchy/chess-engines@v1/stockfish/16/stockfish.js',
+      jsUrl:   'https://cdn.jsdelivr.net/gh/ThatKidGlitchy/chess-engines@v1/stockfish/16/stockfish.js',
       wasmUrl: 'https://cdn.jsdelivr.net/gh/ThatKidGlitchy/chess-engines@v1/stockfish/16/stockfish.wasm'
     },
     sf11: {
       label: 'Stockfish 11',
       kind: 'wasm',
       maxDepth: 24,
-      jsUrl: 'https://cdn.jsdelivr.net/gh/ThatKidGlitchy/chess-engines@v1/stockfish/11/stockfish.js',
+      jsUrl:   'https://cdn.jsdelivr.net/gh/ThatKidGlitchy/chess-engines@v1/stockfish/11/stockfish.js',
       wasmUrl: 'https://cdn.jsdelivr.net/gh/ThatKidGlitchy/chess-engines@v1/stockfish/11/stockfish.wasm',
-      asmUrl: 'https://cdn.jsdelivr.net/gh/ThatKidGlitchy/chess-engines@v1/stockfish/11/stockfish.asm.js'
+      asmUrl:  'https://cdn.jsdelivr.net/gh/ThatKidGlitchy/chess-engines@v1/stockfish/11/stockfish.asm.js'
     },
     sf10: {
       label: 'Stockfish 10',
@@ -1787,7 +1649,7 @@
       label: 'Garbochess',
       kind: 'js',
       maxDepth: 12,
-      url: 'https://cdn.jsdelivr.net/gh/ThatKidGlitchy/chess-engines@v1.1.0/garbochess/1/garbochess.js',
+      url: 'https://cdn.jsdelivr.net/gh/ThatKidGlitchy/chess-engines@main/garbochess/1/garbochess.js?v=4',
       noMultiPV: true
     },
     p4wn: {
@@ -1795,7 +1657,7 @@
       kind: 'js',
       maxDepth: 4,
       defaultDepth: 3,
-      url: 'https://cdn.jsdelivr.net/gh/ThatKidGlitchy/chess-engines@v1.1.0/p4wn/1/p4wn.js',
+      url: 'https://cdn.jsdelivr.net/gh/ThatKidGlitchy/chess-engines@main/p4wn/1/p4wn.js?v=3',
       noMultiPV: true,
       noStop: true
     }
@@ -1838,6 +1700,36 @@
       } catch (e) { rej(e); }
     });
   }
+  // Try the same resource across multiple CDN mirrors so a single blocked/slow CDN
+  // (common for Safari users with content blockers, Private Relay, or ITP quirks)
+  // doesn't hang the engine load. Chain: jsDelivr primary → Fastly edge → raw.github.
+  async function fetchEngineWithMirrors(url, onBytes) {
+    const mirrors = [];
+    // raw.githubusercontent.com FIRST — updates near-instantly after a push,
+    // no 12h jsDelivr @main cache wait, avoids stale-content issues.
+    const jsdelivrMatch = url.match(/^https:\/\/(?:cdn|fastly)\.jsdelivr\.net\/gh\/([^/]+)\/([^/@]+)@([^/]+)\/(.+)$/);
+    if (jsdelivrMatch) {
+      const [, owner, repo, ref, path] = jsdelivrMatch;
+      mirrors.push(`https://raw.githubusercontent.com/${owner}/${repo}/${ref}/${path}`);
+    }
+    mirrors.push(url);
+    if (/cdn\.jsdelivr\.net/.test(url)) {
+      mirrors.push(url.replace('cdn.jsdelivr.net', 'fastly.jsdelivr.net'));
+    }
+    let lastErr;
+    for (let i = 0; i < mirrors.length; i++) {
+      const mirrorUrl = mirrors[i];
+      try {
+        if (i > 0) console.warn('[Chess Assist] retrying from mirror ' + (i + 1) + '/' + mirrors.length + ':', mirrorUrl);
+        return await fetchWithProgress(mirrorUrl, onBytes);
+      } catch (e) {
+        lastErr = e;
+        console.warn('[Chess Assist] mirror ' + (i + 1) + ' failed:', mirrorUrl, (e && e.message) || e);
+      }
+    }
+    throw lastErr || new Error('all mirrors failed for ' + url);
+  }
+
   async function fetchWithProgress(url, onBytes) {
     const TIMEOUT_MS = 60000;
     let ctrl = null, timer = null;
@@ -1870,7 +1762,6 @@
     }
   }
   let _initP = null;
-  let _silentReinit = false;
   async function initEngine() {
     if (sfReady) return;
     if (_initP) return _initP;
@@ -1883,8 +1774,6 @@
   async function _doInitEngine() {
     if (sfWorker) return;
     const engine = ENGINES[currentEngine] || ENGINES['sf19'];
-    const _silent = _silentReinit;
-    const _show = _silent ? () => {} : showLoadingOverlay;
     try {
       if (engine.kind === 'wasm') {
         let jsBytes = 0, jsTotal = 0, wasmBytes = 0, wasmTotal = 0;
@@ -1892,23 +1781,21 @@
           const total = jsTotal + wasmTotal;
           if (total > 0) {
             const pct = (jsBytes + wasmBytes) / total * 100;
-            _show(null, pct);
+            showLoadingOverlay(null, pct);
           }
         };
-        const [jsBuf, wasmBuf] = await Promise.all([ fetchWithProgress(engine.jsUrl, (r, t) => {
+        const [jsBuf, wasmBuf] = await Promise.all([ fetchEngineWithMirrors(engine.jsUrl, (r, t) => {
           jsBytes = r;
           jsTotal = t;
           updateProgress();
-        }), fetchWithProgress(engine.wasmUrl, (r, t) => {
+        }), fetchEngineWithMirrors(engine.wasmUrl, (r, t) => {
           wasmBytes = r;
           wasmTotal = t;
           updateProgress();
         }) ]);
-        await verifyEngineBytes(engine.jsUrl, jsBuf);
-        await verifyEngineBytes(engine.wasmUrl, wasmBuf);
         const jsCode = (new TextDecoder).decode(jsBuf);
-        _show(null, 100);
-        const boot = 'try{if(typeof SharedArrayBuffer==="undefined"){self.SharedArrayBuffer=function(){throw new Error("SAB disabled");};self.SharedArrayBuffer.prototype={};}else{try{new SharedArrayBuffer(1);}catch(_e){try{delete self.SharedArrayBuffer;}catch(_){self.SharedArrayBuffer=void 0;}}}}catch(_){}self.onmessage=function(e){if(e.data&&e.data.type==="init"){self.onmessage=null;var w=e.data.wasm,done=false,of=self.fetch;self.fetch=function(u,o){if(!done){done=true;return Promise.resolve(new Response(w,{status:200,headers:{"Content-Type":"application/wasm"}}))}return of.call(self,u,o)};importScripts(URL.createObjectURL(new Blob([e.data.js],{type:"application/javascript"})));if(!self.onmessage&&typeof Stockfish==="function"){try{Promise.resolve(Stockfish()).then(function(sf){if(sf&&sf.addMessageListener){sf.addMessageListener(function(line){self.postMessage(line);});self.onmessage=function(ev){try{sf.postMessage(ev.data);}catch(err){}};}}).catch(function(err){self.postMessage("info string Stockfish init error: "+err);});}catch(err){self.postMessage("info string Stockfish boot error: "+err);}}}};';
+        showLoadingOverlay(null, 100);
+        const boot = 'try{self.addEventListener("error",function(ev){try{self.postMessage("info string worker error: "+(ev.message||(ev.error&&ev.error.message)||ev));}catch(_){}});}catch(_){}self.onmessage=function(e){if(e.data&&e.data.type==="init"){self.onmessage=null;try{var w=e.data.wasm,wasmUrl=URL.createObjectURL(new Blob([w],{type:"application/wasm"})),nredir=0,of=self.fetch;self.fetch=function(u,o){var s=String((u&&u.url)||u||"");if(nredir<3&&s.indexOf("blob:")!==0){nredir++;return of.call(self,wasmUrl,o);}return of.call(self,u,o);};try{importScripts(URL.createObjectURL(new Blob([e.data.js],{type:"application/javascript"})));}catch(err){self.postMessage("info string importScripts failed: "+(err&&err.message||err));throw err;}if(!self.onmessage&&typeof Stockfish==="function"){try{Promise.resolve(Stockfish()).then(function(sf){if(sf&&sf.addMessageListener){sf.addMessageListener(function(line){self.postMessage(line);});self.onmessage=function(ev){try{sf.postMessage(ev.data);}catch(err){}};}}).catch(function(err){self.postMessage("info string Stockfish init error: "+(err&&err.message||err));});}catch(err){self.postMessage("info string Stockfish boot error: "+(err&&err.message||err));}}}catch(err){self.postMessage("info string worker init exception: "+(err&&err.message||err));}}};';
         sfWorker = new Worker(URL.createObjectURL(new Blob([ boot ], {
           type: 'application/javascript'
         })));
@@ -1918,22 +1805,22 @@
           js: jsCode
         }, [ wasmBuf ]);
       } else {
-        const buf = await fetchWithProgress(engine.url, (r, t) => {
-          if (t > 0) _show(null, r / t * 100);
+        const buf = await fetchEngineWithMirrors(engine.url, (r, t) => {
+          if (t > 0) showLoadingOverlay(null, r / t * 100);
         });
-        await verifyEngineBytes(engine.url, buf);
         const code = (new TextDecoder).decode(buf);
-        _show(null, 100);
-        const jsPrefix = 'try{if(typeof SharedArrayBuffer!=="undefined"){try{new SharedArrayBuffer(1);}catch(_e){try{delete self.SharedArrayBuffer;}catch(_){self.SharedArrayBuffer=void 0;}}}self.addEventListener("error",function(ev){try{self.postMessage("info string worker error: "+(ev.message||ev));}catch(_){}});}catch(_){}\n';
+        showLoadingOverlay(null, 100);
+        const jsPrefix = 'try{self.addEventListener("error",function(ev){try{self.postMessage("info string worker error: "+(ev.message||(ev.error&&ev.error.message)||ev));}catch(_){}});}catch(_){}\n';
         sfWorker = new Worker(URL.createObjectURL(new Blob([ jsPrefix + code ], {
           type: 'application/javascript'
         })));
       }
-      await uciCommand('uci', 'uciok');
+      // Primary attempt — fast timeout so we can fall back to older wasm/asm quickly on Safari.
+      await uciCommand('uci', 'uciok', engine.kind === 'wasm' && engine.fallbackJsUrl ? 15000 : 6e4);
       uciSend('setoption name Hash value ' + (engine.hash || 64));
       sfCurrentMultiPV = 1;
       if (!engine.noMultiPV) uciSend('setoption name MultiPV value 1');
-      await uciCommand('isready', 'readyok');
+      await uciCommand('isready', 'readyok', engine.kind === 'wasm' && engine.fallbackJsUrl ? 15000 : 6e4);
       sfReady = true;
       sfWorker.onerror = handleWorkerCrash;
       hideLoadingOverlay();
@@ -1945,12 +1832,40 @@
         if (sfWorker) sfWorker.terminate();
       } catch {}
       sfWorker = null;
+      // Fallback 1 (wasm): the engine's older stockfish.{js,wasm} pair.
+      if (engine.kind === 'wasm' && engine.fallbackJsUrl && engine.fallbackWasmUrl) {
+        try {
+          const [jsBuf, wasmBuf] = await Promise.all([
+            fetchEngineWithMirrors(engine.fallbackJsUrl, () => {}),
+            fetchEngineWithMirrors(engine.fallbackWasmUrl, () => {})
+          ]);
+          const jsCode = (new TextDecoder).decode(jsBuf);
+          const boot = 'try{self.addEventListener("error",function(ev){try{self.postMessage("info string worker error: "+(ev.message||(ev.error&&ev.error.message)||ev));}catch(_){}});}catch(_){}self.onmessage=function(e){if(e.data&&e.data.type==="init"){self.onmessage=null;try{var w=e.data.wasm,wasmUrl=URL.createObjectURL(new Blob([w],{type:"application/wasm"})),nredir=0,of=self.fetch;self.fetch=function(u,o){var s=String((u&&u.url)||u||"");if(nredir<3&&s.indexOf("blob:")!==0){nredir++;return of.call(self,wasmUrl,o);}return of.call(self,u,o);};try{importScripts(URL.createObjectURL(new Blob([e.data.js],{type:"application/javascript"})));}catch(err){self.postMessage("info string importScripts failed: "+(err&&err.message||err));throw err;}if(!self.onmessage&&typeof Stockfish==="function"){try{Promise.resolve(Stockfish()).then(function(sf){if(sf&&sf.addMessageListener){sf.addMessageListener(function(line){self.postMessage(line);});self.onmessage=function(ev){try{sf.postMessage(ev.data);}catch(err){}};}}).catch(function(err){self.postMessage("info string Stockfish init error: "+(err&&err.message||err));});}catch(err){self.postMessage("info string Stockfish boot error: "+(err&&err.message||err));}}}catch(err){self.postMessage("info string worker init exception: "+(err&&err.message||err));}}};';
+          sfWorker = new Worker(URL.createObjectURL(new Blob([ boot ], { type: 'application/javascript' })));
+          sfWorker.postMessage({ type: 'init', wasm: wasmBuf, js: jsCode }, [ wasmBuf ]);
+          await uciCommand('uci', 'uciok', 20000);
+          uciSend('setoption name Hash value ' + (engine.hash || 64));
+          sfCurrentMultiPV = 1;
+          if (!engine.noMultiPV) uciSend('setoption name MultiPV value 1');
+          await uciCommand('isready', 'readyok', 20000);
+          sfReady = true;
+          sfWorker.onerror = handleWorkerCrash;
+          lastEngineResponse = Date.now();
+          installReadyokListener();
+          hideLoadingOverlay();
+          return;
+        } catch (eFallback) {
+          console.warn('[Chess Assist] wasm fallback failed:', eFallback);
+          try { if (sfWorker) sfWorker.terminate(); } catch {}
+          sfWorker = null;
+        }
+      }
+      // Fallback 2 (wasm): asm.js single-file build.
       if (engine.kind === 'wasm' && engine.asmUrl) {
         try {
-          const asmBuf = await fetchWithProgress(engine.asmUrl, () => {});
-          await verifyEngineBytes(engine.asmUrl, asmBuf);
+          const asmBuf = await fetchEngineWithMirrors(engine.asmUrl, () => {});
           const code = (new TextDecoder).decode(asmBuf);
-          const jsPrefix = 'try{if(typeof SharedArrayBuffer!=="undefined"){try{new SharedArrayBuffer(1);}catch(_e){try{delete self.SharedArrayBuffer;}catch(_){self.SharedArrayBuffer=void 0;}}}self.addEventListener("error",function(ev){try{self.postMessage("info string worker error: "+(ev.message||ev));}catch(_){}});}catch(_){}\n';
+          const jsPrefix = 'try{self.addEventListener("error",function(ev){try{self.postMessage("info string worker error: "+(ev.message||(ev.error&&ev.error.message)||ev));}catch(_){}});}catch(_){}\n';
           sfWorker = new Worker(URL.createObjectURL(new Blob([ jsPrefix + code ], {
             type: 'application/javascript'
           })));
@@ -2085,7 +2000,6 @@
     const now = Date.now();
     if (now - _crashWindowStart > 60000) { _crashWindowStart = now; _crashCount = 0; }
     _crashCount++;
-    if (pendingQuery && pendingQuery.fen) _crashedFens.add(pendingQuery.fen);
     if (_crashCount > 3) {
       console.warn('[Chess Assist] Engine crashed ' + _crashCount + ' times in 60s — giving up');
       hideLoadingOverlay();
@@ -2119,10 +2033,7 @@
     _initP = null;
     fenCache.clear();
     lastEngineResponse = Date.now();
-    _silentReinit = true;
-    initEngine()
-      .catch(err => console.warn('[Chess Assist] restart failed:', err))
-      .finally(() => { _silentReinit = false; });
+    initEngine().catch(err => console.warn('[Chess Assist] restart failed:', err));
   }
   let lastEngineResponse = Date.now();
   setInterval(() => {
@@ -2137,7 +2048,7 @@
   function uciSend(cmd) {
     if (sfWorker) sfWorker.postMessage(cmd);
   }
-  function uciCommand(cmd, waitFor) {
+  function uciCommand(cmd, waitFor, timeoutMs) {
     return new Promise((resolve, reject) => {
       const worker = sfWorker;
       if (!worker) {
@@ -2149,7 +2060,7 @@
           worker.removeEventListener('message', handler);
         } catch {}
         reject(new Error('UCI timeout waiting for ' + waitFor));
-      }, 1e4);
+      }, timeoutMs || 6e4);
       const handler = e => {
         lastEngineResponse = Date.now();
         if (typeof e.data === 'string' && e.data.startsWith(waitFor)) {
@@ -2169,29 +2080,8 @@
   let activeSearchHandler = null;
   let activeSearchTimeout = null;
   let activeSearchResolve = null;
-  const _crashedFens = new Set();
-  function _isValidFen(fen) {
-    if (typeof fen !== 'string') return false;
-    const parts = fen.trim().split(/\s+/);
-    if (parts.length < 2) return false;
-    const [pos, side] = parts;
-    if (side !== 'w' && side !== 'b') return false;
-    const ranks = pos.split('/');
-    if (ranks.length !== 8) return false;
-    for (const r of ranks) {
-      let sum = 0;
-      for (const c of r) {
-        if (c >= '1' && c <= '8') sum += +c;
-        else if ('pnbrqkPNBRQK'.includes(c)) sum += 1;
-        else return false;
-      }
-      if (sum !== 8) return false;
-    }
-    return true;
-  }
   function queryLocal(fen, depth, multiPV) {
     multiPV = multiPV || 1;
-    if (!_isValidFen(fen) || _crashedFens.has(fen)) return Promise.resolve([]);
     const cached = getCachedEval(fen, multiPV);
     if (cached) {
       const _expSide = fen.split(' ')[1];
@@ -2284,7 +2174,7 @@
         activeSearchHandler = null;
         const best = line.split(/\s+/)[1];
         if (best && best.length >= 4 && !moves[1]) moves[1] = {
-          move: best.slice(0, 5),
+          move: best.slice(0, 4),
           cp: null
         };
         let results = Object.entries(moves).sort((a, b) => a[0] - b[0]).map(e => e[1]);
@@ -2318,7 +2208,7 @@
               } else cp = parseInt(parts[1]);
             }
             moves[pvIdx] = {
-              move: mv.slice(0, 5),
+              move: mv.slice(0, 4),
               cp,
               mate
             };
@@ -2339,7 +2229,7 @@
               } else cp = parseInt(parts[1]);
             }
             moves[1] = {
-              move: mv.slice(0, 5),
+              move: mv.slice(0, 4),
               cp,
               mate
             };
@@ -2524,8 +2414,6 @@
   }
   function applyPromoRing() {
     if (window.chessHelper && window.chessHelper.autoPlay) { hidePromoRing(); return; }
-    if (uiHidden) { hidePromoRing(); return; }
-    if (!window.chessHelper || !window.chessHelper.showArrow) { hidePromoRing(); return; }
     const promoWin = document.querySelector('.promotion-window, .promotion-area, [class*="promotion"]');
     if (!promoWin) { hidePromoRing(); return; }
     const style = getComputedStyle(promoWin);
@@ -2962,14 +2850,6 @@
   let _lastSyncDetection = 0, _lastInActive = false, _lastGip = false;
   async function tick() {
     if (!window.chessHelper.autoPlay && !window.chessHelper.showArrow && !window.chessHelper.hiddenArrow && !window.chessHelper.showOpponent && !window.chessHelper.showEval && !window.chessHelper.detection && !window.chessHelper.voice && !window.chessHelper.streamer) return;
-    if (!canShowArrows()) {
-      try { clearArrows(); } catch {}
-      try { clearShading(); } catch {}
-      try { clearOpponentArrow(); } catch {}
-      lastFen = '';
-      lastOppFen = '';
-      return;
-    }
     const _active = inActiveGame();
     if (_active && !_lastInActive && window.chessHelper.autoPlay) {
       lastFen = '';
@@ -3871,11 +3751,12 @@
   function showUnsupportedHostWarning() {
     try {
       if (document.getElementById('ch-unsupported-backdrop')) return;
-      const title = tEsc('unsupTitle');
-      const ok    = tEsc('unsupOk');
+      const title = t('unsupTitle');
+      const body  = t('unsupBody');
+      const ok    = t('unsupOk');
       const linkCC = '<a href="https://www.chess.com" target="_blank" rel="noopener noreferrer" style="color:#81b64c;text-decoration:underline;font-weight:600;">chess.com</a>';
       const linkCK = '<a href="https://www.chesskid.com" target="_blank" rel="noopener noreferrer" style="color:#81b64c;text-decoration:underline;font-weight:600;">chesskid.com</a>';
-      const bodyHtml = tEsc('unsupBody').replace('{chesscom}', linkCC).replace('{chesskid}', linkCK);
+      const bodyHtml = body.replace('{chesscom}', linkCC).replace('{chesskid}', linkCK);
       const backdrop = document.createElement('div');
       backdrop.id = 'ch-unsupported-backdrop';
       backdrop.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,0.6);z-index:2147483647;display:flex;align-items:center;justify-content:center;backdrop-filter:blur(4px);font-family:var(--ch-font);';
@@ -3964,11 +3845,11 @@
         </div>` : '';
       backdrop.innerHTML = `
         <div id="ch-whatsnew-modal" role="dialog" aria-modal="true" aria-labelledby="ch-whatsnew-title">
-          <h2 id="ch-whatsnew-title">${tEsc('wnTitle')} v${CURRENT_VERSION}</h2>
-          <div class="ch-wn-sub">${tEsc('wnSub')}</div>
+          <h2 id="ch-whatsnew-title">${t('wnTitle')} v${CURRENT_VERSION}</h2>
+          <div class="ch-wn-sub">${t('wnSub')}</div>
           ${pager}
-          <ul class="ch-wn-list">${items.map(it => `<li>${sanitizeChangelogBullet(it)}</li>`).join('')}</ul>
-          <button id="ch-whatsnew-ok">${tEsc('wnOk')}</button>
+          <ul class="ch-wn-list">${items.map(it => `<li>${it}</li>`).join('')}</ul>
+          <button id="ch-whatsnew-ok">${t('wnOk')}</button>
         </div>`;
       const list = backdrop.querySelector('.ch-wn-list');
       if (list && dir) {
@@ -4117,9 +3998,6 @@
   const skinStyleEl = document.createElement('style');
   skinStyleEl.id = 'ch-custom-skins';
   document.head.appendChild(skinStyleEl);
-  function cssUrl(u) {
-    return String(u).replace(/\\/g, '\\\\').replace(/"/g, '\\"').replace(/\r?\n/g, '');
-  }
   const _originalPieceUrlCache = {};
   function primePieceUrlCache() {
     const codes = SKIN_CODES.slice(0, 12);
@@ -4184,7 +4062,7 @@
             if (!savedSkins[c]) continue;
             board.querySelectorAll(`.piece.${c}`).forEach(el => {
               if (el.dataset.chSkin === savedSkins[c]) return;
-              el.style.setProperty('background-image', `url("${cssUrl(savedSkins[c])}")`, 'important');
+              el.style.setProperty('background-image', `url("${savedSkins[c]}")`, 'important');
               el.style.setProperty('background-repeat', 'no-repeat', 'important');
               el.style.setProperty('background-position', 'center center', 'important');
               el.style.setProperty('background-origin', 'content-box', 'important');
@@ -4192,8 +4070,8 @@
               el.style.setProperty('padding', '0', 'important');
               if (skinMaskMode) {
                 const orig = getOriginalPieceUrl(c);
-                el.style.setProperty('-webkit-mask-image', `url("${cssUrl(orig)}")`, 'important');
-                el.style.setProperty('mask-image', `url("${cssUrl(orig)}")`, 'important');
+                el.style.setProperty('-webkit-mask-image', `url("${orig}")`, 'important');
+                el.style.setProperty('mask-image', `url("${orig}")`, 'important');
                 el.style.setProperty('-webkit-mask-size', 'contain', 'important');
                 el.style.setProperty('mask-size', 'contain', 'important');
                 el.style.setProperty('-webkit-mask-repeat', 'no-repeat', 'important');
@@ -4229,14 +4107,13 @@
       const sel = `.piece.${c}`;
       if (skinMaskMode) {
         const orig = getOriginalPieceUrl(c);
-        const eo = cssUrl(orig), es = cssUrl(savedSkins[c]);
-        css += `${sel}{-webkit-mask-image:url("${eo}")!important;mask-image:url("${eo}")!important;-webkit-mask-size:contain!important;mask-size:contain!important;-webkit-mask-repeat:no-repeat!important;mask-repeat:no-repeat!important;-webkit-mask-position:center!important;mask-position:center!important;-webkit-mask-origin:content-box!important;mask-origin:content-box!important;background-image:url("${es}")!important;background-size:cover!important;background-position:center!important;background-repeat:no-repeat!important;background-origin:content-box!important;background-clip:content-box!important;padding:0!important;animation:none!important;transform-origin:center center!important}\n`;
+        css += `${sel}{-webkit-mask-image:url("${orig}")!important;mask-image:url("${orig}")!important;-webkit-mask-size:contain!important;mask-size:contain!important;-webkit-mask-repeat:no-repeat!important;mask-repeat:no-repeat!important;-webkit-mask-position:center!important;mask-position:center!important;-webkit-mask-origin:content-box!important;mask-origin:content-box!important;background-image:url("${savedSkins[c]}")!important;background-size:cover!important;background-position:center!important;background-repeat:no-repeat!important;background-origin:content-box!important;background-clip:content-box!important;padding:0!important;animation:none!important;transform-origin:center center!important}\n`;
       } else {
-        css += `${sel}{background-image:url("${cssUrl(savedSkins[c])}")!important;background-size:contain!important;background-repeat:no-repeat!important;background-position:center center!important;background-origin:content-box!important;background-clip:content-box!important;padding:0!important;animation:none!important;transform-origin:center center!important}\n`;
+        css += `${sel}{background-image:url("${savedSkins[c]}")!important;background-size:contain!important;background-repeat:no-repeat!important;background-position:center center!important;background-origin:content-box!important;background-clip:content-box!important;padding:0!important;animation:none!important;transform-origin:center center!important}\n`;
       }
     }
     if (savedSkins.board) {
-      css += `wc-chess-board,chess-board,.board,#board-vs-personalities,#board-single,#board-board{background-image:url("${cssUrl(savedSkins.board)}")!important;background-size:cover!important;background-position:center!important}\n`;
+      css += `wc-chess-board,chess-board,.board,#board-vs-personalities,#board-single,#board-board{background-image:url("${savedSkins.board}")!important;background-size:cover!important;background-position:center!important}\n`;
     }
     skinStyleEl.textContent = css;
     const board = getBoard();
@@ -4261,7 +4138,7 @@
       const bgSize = skinMaskMode ? '12.5% 12.5%' : 'cover';
       const bgPos = skinMaskMode ? '0 0' : 'center';
       const bgRepeat = skinMaskMode ? 'round' : 'repeat';
-      div.style.cssText = `position:absolute;inset:0;pointer-events:none;z-index:1;background-image:url("${cssUrl(url)}");background-size:${bgSize};background-position:${bgPos};background-repeat:${bgRepeat};-webkit-mask-image:${grad};mask-image:${grad};-webkit-mask-size:25% 25%;mask-size:25% 25%;`;
+      div.style.cssText = `position:absolute;inset:0;pointer-events:none;z-index:1;background-image:url("${url}");background-size:${bgSize};background-position:${bgPos};background-repeat:${bgRepeat};-webkit-mask-image:${grad};mask-image:${grad};-webkit-mask-size:25% 25%;mask-size:25% 25%;`;
       board.appendChild(div);
     };
     if (savedSkins.lightTiles) create(savedSkins.lightTiles, true);
@@ -4271,7 +4148,7 @@
     panel.querySelectorAll('.ch-skin-tile').forEach(tile => {
       const code = tile.dataset.skin;
       if (savedSkins[code]) {
-        tile.style.backgroundImage = `url("${cssUrl(savedSkins[code])}")`;
+        tile.style.backgroundImage = `url("${savedSkins[code]}")`;
         tile.classList.add('has-skin');
       } else {
         tile.style.backgroundImage = '';
@@ -4356,9 +4233,9 @@
   });
   setSkinsPage(1);
   const PREMADE_BASES = [
-    'https://raw.githubusercontent.com/ThatKidGlitchy/chess-engines/main',
+    'https://fastly.jsdelivr.net/gh/ThatKidGlitchy/chess-engines@main',
     'https://cdn.jsdelivr.net/gh/ThatKidGlitchy/chess-engines@main',
-    'https://fastly.jsdelivr.net/gh/ThatKidGlitchy/chess-engines@main'
+    'https://raw.githubusercontent.com/ThatKidGlitchy/chess-engines/main'
   ];
   let premadeCatalog = null, activePremadeId = '';
   try {
@@ -4371,7 +4248,7 @@
     grid.innerHTML = premadeCatalog.map(s => {
       const active = s.id === activePremadeId ? ' active' : '';
       const hay = (s.name || '').toLowerCase();
-      return `<div class="ch-premade-tile${active}" data-id="${esc(s.id)}" data-hay="${esc(hay)}" title="${esc(s.name)} — ${esc(s.author || 'unknown')} (${esc(s.license || '—')})"><img src="${esc(s.thumb)}" alt="" decoding="async"><div class="ch-premade-name">${esc(s.name)}</div></div>`;
+      return `<div class="ch-premade-tile${active}" data-id="${esc(s.id)}" data-hay="${esc(hay)}" title="${esc(s.name)} — ${esc(s.author || 'unknown')} (${esc(s.license || '—')})"><img src="${s.thumb}" alt="" decoding="async"><div class="ch-premade-name">${esc(s.name)}</div></div>`;
     }).join('');
     grid.querySelectorAll('.ch-premade-tile').forEach(tile => {
       tile.onclick = () => applyPremade(tile.dataset.id);
@@ -4440,11 +4317,7 @@
       buildPremadeGrid();
     } catch (e) {
       const grid = panel.querySelector('#ch-premade-grid');
-      if (grid) {
-        grid.innerHTML = '<div class="ch-premade-empty" style="grid-column:1/-1;text-align:center;color:#e07040;font-size:11px;padding:20px 0;">Failed to load catalog.<br><span class="ch-premade-err" style="color:rgba(255,255,255,0.4);"></span></div>';
-        const msgEl = grid.querySelector('.ch-premade-err');
-        if (msgEl) msgEl.textContent = String(e && e.message || e);
-      }
+      if (grid) grid.innerHTML = '<div class="ch-premade-empty" style="grid-column:1/-1;text-align:center;color:#e07040;font-size:11px;padding:20px 0;">Failed to load catalog.<br><span style="color:rgba(255,255,255,0.4);">' + String(e.message || e) + '</span></div>';
     }
   }
   async function applyPremade(id) {
@@ -4506,7 +4379,7 @@
     grid.innerHTML = boardCatalog.map(b => {
       const active = b.id === activeBoardId ? ' active' : '';
       const hay = (b.name || '').toLowerCase();
-      return `<div class="ch-premade-tile${active}" data-id="${esc(b.id)}" data-hay="${esc(hay)}" title="${esc(b.name)} — ${esc(b.author || 'NikAgs')} (${esc(b.license || 'MIT')})"><img src="${esc(b.thumb)}" alt="" decoding="async"><div class="ch-premade-name">${esc(b.name)}</div></div>`;
+      return `<div class="ch-premade-tile${active}" data-id="${esc(b.id)}" data-hay="${esc(hay)}" title="${esc(b.name)} — ${esc(b.author || 'NikAgs')} (${esc(b.license || 'MIT')})"><img src="${b.thumb}" alt="" decoding="async"><div class="ch-premade-name">${esc(b.name)}</div></div>`;
     }).join('');
     grid.querySelectorAll('.ch-premade-tile').forEach(tile => {
       tile.onclick = () => applyBoard(tile.dataset.id);
@@ -4547,11 +4420,7 @@
       buildBoardGrid();
     } catch (e) {
       const grid = panel.querySelector('#ch-board-grid');
-      if (grid) {
-        grid.innerHTML = '<div class="ch-premade-empty" style="grid-column:1/-1;text-align:center;color:#e07040;font-size:11px;padding:20px 0;">Failed to load boards catalog.<br><span class="ch-premade-err" style="color:rgba(255,255,255,0.4);"></span></div>';
-        const msgEl = grid.querySelector('.ch-premade-err');
-        if (msgEl) msgEl.textContent = String(e && e.message || e);
-      }
+      if (grid) grid.innerHTML = '<div class="ch-premade-empty" style="grid-column:1/-1;text-align:center;color:#e07040;font-size:11px;padding:20px 0;">Failed to load boards catalog.<br><span style="color:rgba(255,255,255,0.4);">' + String(e.message || e) + '</span></div>';
     }
   }
   async function applyBoard(id) {
@@ -4628,7 +4497,7 @@
     if (_thinkShowTimer) { clearTimeout(_thinkShowTimer); _thinkShowTimer = null; }
     if (thinkingEl) thinkingEl.classList.remove('active');
   }
-  panel.querySelector('#ch-close').onclick = () => { wrap.classList.remove('visible'); saveSettings(); };
+  panel.querySelector('#ch-close').onclick = () => wrap.classList.remove('visible');
   let ox = window.innerWidth - 80, oy = 80, dragging = false, dragMoved = false, sx = 0, sy = 0;
   function setPos() {
     bubble.style.transform = `translate3d(${ox}px,${oy}px,0)`;
@@ -4666,7 +4535,6 @@
       wrap.classList.toggle('visible');
       positionPanel();
       renderStreamer();
-      saveSettings();
     } else saveSettings();
   }
   document.addEventListener('mouseup', bubbleUp);
@@ -4822,7 +4690,10 @@
       }
       grid.innerHTML = rows.map(t => {
         const active = t.id === activeTheme ? ' active' : '';
-        return `<div class="ch-theme-tile${active}" data-theme="${esc(t.id)}" title="${esc(t.name)}"><div class="ch-theme-swatch" style="background:${t.swatch};"></div><span class="ch-theme-name">${esc(t.name)}</span></div>`;
+        const bg = t.swatch.startsWith('#') || t.swatch.startsWith('rgb') || t.swatch.startsWith('linear-gradient')
+          ? `background:${t.swatch};`
+          : `background:${t.swatch};`;
+        return `<div class="ch-theme-tile${active}" data-theme="${esc(t.id)}" title="${esc(t.name)}" style="${bg}"><span class="ch-theme-name" style="color:${esc(t.label)};">${esc(t.name)}</span></div>`;
       }).join('');
       grid.querySelectorAll('.ch-theme-tile').forEach(tile => {
         tile.onclick = () => {
@@ -5814,7 +5685,7 @@
 
   function clearCoachFeed() {
     if (!aiChatEl) return;
-    aiChatEl.innerHTML = '<div id="ch-ai-empty" data-i18n="coachEmpty" style="margin:auto;text-align:center;color:rgba(255,255,255,0.35);font-size:11px;font-style:italic;line-height:1.5;padding:12px;">' + tEsc('coachEmpty') + '</div>';
+    aiChatEl.innerHTML = '<div id="ch-ai-empty" data-i18n="coachEmpty" style="margin:auto;text-align:center;color:rgba(255,255,255,0.35);font-size:11px;font-style:italic;line-height:1.5;padding:12px;">' + t('coachEmpty') + '</div>';
   }
   window.__chClearCoachFeed = clearCoachFeed;
   const aiClearBtn = panel.querySelector('#ch-ai-clear');
@@ -5881,12 +5752,10 @@
       name: v.name,
       label: `${v.name} (${v.lang})`
     })));
-    const _esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
     voiceList.innerHTML = items.map(it => {
+      const safe = it.name.replace(/"/g, '&quot;');
       const active = it.name === VOICE_NAME ? 'background:rgba(129,182,76,0.15);' : '';
-      const safeName = _esc(it.name);
-      const safeLabel = _esc(it.label);
-      return `<div class="ch-voice-item" data-name="${safeName}" title="${safeLabel}" style="padding:7px 10px;font-size:11.5px;line-height:1.3;color:#fff;cursor:pointer;word-break:break-word;${active}">${safeLabel}</div>`;
+      return `<div class="ch-voice-item" data-name="${safe}" title="${it.label.replace(/"/g, '&quot;')}" style="padding:7px 10px;font-size:11.5px;line-height:1.3;color:#fff;cursor:pointer;word-break:break-word;${active}">${it.label}</div>`;
     }).join('');
     voiceList.querySelectorAll('.ch-voice-item').forEach(el => {
       el.onmouseenter = () => {
@@ -6179,11 +6048,6 @@
     if (saved.panelPos && typeof saved.panelPos.x === 'number' && typeof saved.panelPos.y === 'number') {
       panelX = saved.panelPos.x;
       panelY = saved.panelPos.y;
-    }
-    if (saved.panelVisible) {
-      wrap.classList.add('visible');
-      positionPanel();
-      renderStreamer();
     }
     applyDepthCap();
   }
