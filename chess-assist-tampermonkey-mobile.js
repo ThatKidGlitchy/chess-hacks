@@ -51,9 +51,9 @@
   }
 
   const CHESSHELPER_BASES = [
-    'https://fastly.jsdelivr.net/gh/ThatKidGlitchy/chess-engines@main/chesshelper/themes/',
+    'https://raw.githubusercontent.com/ThatKidGlitchy/chess-engines/main/chesshelper/themes/',
     'https://cdn.jsdelivr.net/gh/ThatKidGlitchy/chess-engines@main/chesshelper/themes/',
-    'https://raw.githubusercontent.com/ThatKidGlitchy/chess-engines/main/chesshelper/themes/'
+    'https://fastly.jsdelivr.net/gh/ThatKidGlitchy/chess-engines@main/chesshelper/themes/'
   ];
   const CHESSHELPER_STORAGE = 'ch-chesshelper-theme';
   const CHESSHELPER_THEMES = [
@@ -253,8 +253,8 @@
     .ch-btn { padding:10px; border-radius:12px; border:1px solid rgba(255,255,255,0.05); background:rgba(255,255,255,0.05); color:#fff; font-family:var(--ch-font); font-size:13px; font-weight:600; cursor:pointer; transition:.2s; }
     .ch-btn-primary { background:var(--ch-accent); color:#121212; border:none; }
     .ch-btn-primary:hover { background:var(--ch-accent-hover); }
-    #ch-reset-binds:hover { background:rgba(255,255,255,0.12) !important; color:#fff !important; border-color:rgba(255,255,255,0.2) !important; }
-    #ch-reset-binds:active { transform:scale(0.97); background:rgba(255,255,255,0.18) !important; transition:all .05s !important; }
+    #ch-voice-test:hover, #ch-streamer-reset:hover { background:rgba(255,255,255,0.12) !important; color:#fff !important; border-color:rgba(255,255,255,0.2) !important; }
+    #ch-voice-test:active, #ch-streamer-reset:active { transform:scale(0.97); background:rgba(255,255,255,0.18) !important; transition:all .05s !important; }
     .ch-depth-row { display:flex; align-items:center; gap:10px; }
     .ch-depth-label { font-size:13px; color:#fff; font-weight:500; white-space:nowrap; }
     .ch-depth-val { font-size:13px; color:var(--ch-accent); font-weight:700; min-width:20px; text-align:center; }
@@ -262,9 +262,6 @@
     .ch-range::-webkit-slider-thumb { -webkit-appearance:none; width:16px; height:16px; border-radius:50%; background:var(--ch-accent); cursor:pointer; }
     .ch-range::-moz-range-thumb { width:16px; height:16px; border-radius:50%; background:var(--ch-accent); border:none; cursor:pointer; }
     .ch-shade-overlay { position:absolute; pointer-events:none; z-index:999; border-radius:2px; transition:opacity .2s; }
-    .ch-keybind { font-size:11px; color:rgba(255,255,255,0.5); background:rgba(255,255,255,0.08); padding:2px 8px; border-radius:6px; font-family:var(--ch-font); font-weight:600; letter-spacing:0.5px; cursor:pointer; transition:.2s; }
-    .ch-keybind:hover { color:#fff; background:rgba(255,255,255,0.15); }
-    .ch-keybind.recording { color:var(--ch-accent); background:rgba(129,182,76,0.15); animation:ch-pulse 1s infinite; }
     @keyframes ch-pulse { 0%,100%{opacity:1} 50%{opacity:0.5} }
     @keyframes ch-wn-in-right { from { opacity:0; transform:translateX(16px); } to { opacity:1; transform:translateX(0); } }
     @keyframes ch-wn-in-left { from { opacity:0; transform:translateX(-16px); } to { opacity:1; transform:translateX(0); } }
@@ -347,11 +344,12 @@
     .ch-premade-tile.active { background:rgba(129,182,76,0.15); border-color:var(--ch-accent); }
     .ch-premade-tile img { width:40px; height:40px; pointer-events:none; }
     .ch-premade-tile .ch-premade-name { font-size:10px; color:rgba(255,255,255,0.7); text-align:center; line-height:1.2; word-break:break-word; font-family:var(--ch-font); }
-    .ch-themes-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:6px; max-height:300px; overflow-y:auto; scrollbar-width:thin; scrollbar-color:rgba(255,255,255,0.2) transparent; padding-right:2px; font-family:var(--ch-font); }
-    .ch-theme-tile { position:relative; border:1px solid rgba(255,255,255,0.08); border-radius:8px; cursor:pointer; overflow:hidden; aspect-ratio:1; display:flex; align-items:flex-end; justify-content:center; padding:4px; transition:.15s; font-family:var(--ch-font); background-size:cover; background-position:center; }
-    .ch-theme-tile:hover { border-color:var(--ch-accent); transform:translateY(-1px); }
-    .ch-theme-tile.active { border-color:var(--ch-accent); box-shadow:0 0 0 2px var(--ch-accent) inset; }
-    .ch-theme-tile .ch-theme-name { font-size:10px; font-weight:600; text-align:center; line-height:1.15; padding:3px 4px; border-radius:4px; background:rgba(0,0,0,0.45); backdrop-filter:blur(2px); pointer-events:none; max-width:100%; word-break:break-word; }
+    .ch-themes-grid { display:grid; grid-template-columns:repeat(6,1fr); gap:8px 4px; max-height:160px; overflow-y:auto; scrollbar-width:thin; scrollbar-color:rgba(255,255,255,0.2) transparent; padding-right:2px; font-family:var(--ch-font); }
+    .ch-theme-tile { display:flex; flex-direction:column; gap:3px; cursor:pointer; font-family:var(--ch-font); background:transparent; border:0; padding:0; min-width:0; }
+    .ch-theme-swatch { aspect-ratio:1; border:1px solid rgba(255,255,255,0.08); border-radius:6px; background-size:cover; background-position:center; transition:.15s; }
+    .ch-theme-tile:hover .ch-theme-swatch { border-color:var(--ch-accent); transform:translateY(-1px); }
+    .ch-theme-tile.active .ch-theme-swatch { border-color:var(--ch-accent); box-shadow:0 0 0 2px var(--ch-accent) inset; }
+    .ch-theme-tile .ch-theme-name { font-size:9px; font-weight:600; text-align:center; line-height:1.15; color:#fff; word-break:break-word; pointer-events:none; }
     .ch-premade-empty { font-family:var(--ch-font); }
     .ch-section-head { font-size:10px; font-weight:700; color:rgba(255,255,255,0.4); letter-spacing:1.5px; text-transform:uppercase; padding:4px 0 2px; border-bottom:1px solid rgba(255,255,255,0.06); margin-bottom:2px; }
     .ch-section-head:not(:first-child) { margin-top:6px; }
@@ -497,7 +495,38 @@
   let uiHidden = false;
   let persistSettings = localStorage.getItem('ch-persist') !== '0';
   const DEPTH_ELO_TABLE = [null, 1500, 1700, 1900, 2100, 2300, 2500, 2700, 2850, 2950, 3050, 3100, 3150, 3200, 3250, 3300, 3350, 3400, 3430, 3460, 3490, 3510, 3530, 3550, 3600];
-  function depthToElo(d) { return DEPTH_ELO_TABLE[Math.max(1, Math.min(24, d|0))] || 3200; }
+  function _scaleEloTable(peak, offsetAtMax, maxD) {
+    const t = [null];
+    for (let d = 1; d <= maxD; d++) {
+      const frac = d / 24;
+      const base = DEPTH_ELO_TABLE[Math.min(d, 24)] || 3600;
+      const shift = Math.round(offsetAtMax * frac / 10) * 10;
+      t.push(Math.min(peak, base - shift));
+    }
+    return t;
+  }
+  const ENGINE_DEPTH_ELO = {
+    sf18:       _scaleEloTable(3600,   5, 24),
+    sf17:       _scaleEloTable(3590,  10, 24),
+    sf16:       _scaleEloTable(3570,  30, 24),
+    sf15:       _scaleEloTable(3570,  30, 24),
+    sf14:       _scaleEloTable(3500, 100, 24),
+    sf13:       _scaleEloTable(3490, 110, 24),
+    sf12:       _scaleEloTable(3470, 130, 24),
+    sf11:       _scaleEloTable(3430, 170, 24),
+    sf10:       _scaleEloTable(3410, 190, 24),
+    sf9:        [null, 1400, 1600, 1800, 2000, 2200, 2400, 2550, 2700, 2800, 2900, 2970, 3030, 3080, 3130, 3170, 3210, 3250, 3280, 3310, 3340, 3360, 3380, 3400, 3400],
+    sf8:        _scaleEloTable(3330, 270, 24),
+    lozza11:    _scaleEloTable(2800,  800, 12),
+    garbochess: _scaleEloTable(2400, 1200, 12),
+    p4wn:       _scaleEloTable(1700, 1900,  4)
+  };
+  function depthToElo(d, engineKey) {
+    const key = engineKey || currentEngine;
+    const table = (ENGINE_DEPTH_ELO && ENGINE_DEPTH_ELO[key]) || DEPTH_ELO_TABLE;
+    const cap = table.length - 1;
+    return table[Math.max(1, Math.min(cap, d|0))] || table[cap] || 3200;
+  }
 
   const LANGS = {
     en: {
@@ -569,14 +598,14 @@
       tipAuto: "Automatically plays the best move for you when it's your turn. Uses anti-repetition to avoid repeating the same moves.",
       tipDelay: 'Random delay before auto-play makes a move, so it looks like a human thinking. Set a min and max range in seconds. Off by default — the engine moves as soon as it finishes calculating.',
       tipEval: "Shows a live win probability bar next to the panel. Updates every position using the selected engine's centipawn evaluation.",
-      tipHide: 'Hides everything — the icon, panel, arrows, and shading — and pauses auto-play / arrows / voice until you unhide. The hidden state now persists across page reloads. If you ever forget the keybind, open the browser console (F12) after loading the script and it will print the current hide keybind.',
+      tipHide: 'Hides everything — the icon, panel, arrows, and shading — and pauses auto-play / arrows / voice until you unhide. The hidden state now persists across page reloads.',
       tipOpponent: "Shows a red arrow for the opponent's best reply to the current position. Helps you anticipate what they'll play next.",
       tipVoice: "Speaks the best move through your headphones each turn. Nothing shows on screen and no arrows need to be drawn — if anyone's watching your screen they can't spot it. Uses your browser's built-in voices; pick voice, speed, and volume below.",
       tipStreamer: "Shows the best move as a floating text pill instead of an arrow. Drag it off your capture area or behind your stream overlay so viewers can't see it. Resize with the slider.",
       tipMask: 'Pieces: uses the original piece shape as a mask filled with your custom image. Tiles: each square gets the image individually instead of one large image showing through.',
       tipEngine: "Which engine picks the moves. Stockfish 19 is the current default and strongest. Older Stockfish versions (8, 10, 11, 16, 17, 18) are lighter and faster on slow devices. Lozza 11 and Garbochess are pure JavaScript — slower but zero load time; their depth slider auto-caps at 12. p4wn is a deliberately weak pure-JS engine (depth capped at 4) for simulating a low-rated opponent.",
       tipOpacity: 'How see-through the whole helper UI is — knight icon, panel, eval bar, streamer pill. 100% is fully opaque. Lower it if the UI gets in the way of the board.',
-      tipPersist: 'When on, your settings (toggles, depth, keybinds, position) persist across page reloads. Turn off to make changes only for this session.',
+      tipPersist: 'When on, your settings (toggles, depth, position) persist across page reloads. Turn off to make changes only for this session.',
       tipLang: 'Interface language. Saved separately from other settings, so it stays set even when "Save on reload" is off.',
       tipDetMoves: 'Number of moves tracked so far. More moves = more reliable stats. At least 10 moves recommended for accurate results.',
       tipDetAcpl: 'Average Centipawn Loss — how many centipawns the opponent loses per move. Lower = stronger play. Engines typically have ACPL under 10, humans 30–100+ depending on rating.',
@@ -596,6 +625,44 @@
   function t(key) {
     const L = (currentLang && LANGS[currentLang]) || LANGS.en;
     return L[key] != null ? L[key] : (LANGS.en[key] != null ? LANGS.en[key] : key);
+  }
+  function tEsc(key) {
+    return String(t(key)).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
+  function sanitizeChangelogBullet(html) {
+    const tpl = document.createElement('template');
+    tpl.innerHTML = String(html);
+    const walk = node => {
+      const kids = Array.from(node.childNodes);
+      for (const n of kids) {
+        if (n.nodeType === 3) continue;
+        if (n.nodeType !== 1) { n.remove(); continue; }
+        const tag = n.tagName.toLowerCase();
+        if (tag === 'b' || tag === 'strong') {
+          for (const a of Array.from(n.attributes)) n.removeAttribute(a.name);
+          walk(n);
+        } else if (tag === 'a') {
+          const href = n.getAttribute('href') || '';
+          const ok = /^https?:\/\//i.test(href);
+          for (const a of Array.from(n.attributes)) n.removeAttribute(a.name);
+          if (ok) {
+            n.setAttribute('href', href);
+            n.setAttribute('target', '_blank');
+            n.setAttribute('rel', 'noopener noreferrer');
+            n.setAttribute('style', 'color:var(--ch-accent);text-decoration:underline;');
+            walk(n);
+          } else {
+            const txt = document.createTextNode(n.textContent);
+            n.replaceWith(txt);
+          }
+        } else {
+          const txt = document.createTextNode(n.textContent);
+          n.replaceWith(txt);
+        }
+      }
+    };
+    walk(tpl.content);
+    return tpl.innerHTML;
   }
   function tf(key, params) {
     let s = t(key);
@@ -630,20 +697,6 @@
     const langSel = root.querySelector('#ch-lang');
     if (langSel) langSel.value = currentLang || 'en';
 
-    try {
-      if (typeof binds === 'object' && typeof keyLabel === 'function') {
-        root.querySelectorAll('.ch-keybind[data-bind]').forEach(el => {
-          const name = el.dataset.bind;
-          if (el.classList.contains('recording')) {
-            el.textContent = t('pressKeys');
-          } else if (binds[name]) {
-            el.textContent = keyLabel(binds[name]);
-          } else {
-            el.textContent = t('pressKeys');
-          }
-        });
-      }
-    } catch {}
 
     fitTextToEnglish(root);
     fitLabelsToRow(root);
@@ -730,7 +783,6 @@
         delayEnabled: DELAY_ENABLED,
         engine: currentEngine,
         detTarget,
-        binds,
         panelPos: {
           x: panelX,
           y: panelY
@@ -738,7 +790,8 @@
         bubblePos: {
           x: ox,
           y: oy
-        }
+        },
+        panelVisible: !!(wrap && wrap.classList.contains('visible'))
       }));
     } catch {}
   }
@@ -1463,11 +1516,40 @@
       if (!hasGameHash && !hasMoveList && !hasClock) return false;
       return true;
     }
-    const sel = '.game-setup-component, .bot-selection-component, [class*="game-setup"], [class*="bot-selection"], .selection-menu-personalities, .board-modal-container-component, .game-over-modal-content';
+    const sel = '.game-setup-component, .bot-selection-component, [class*="game-setup"], [class*="bot-selection"], .selection-menu-personalities, .board-modal-container-component, .game-over-modal-content, .quickpair-component, .quickpair-ui, .pool-component, .vs-computer-component, .vs-players-component, .create-game-component, .new-game-component, [class*="quickpair"], [class*="lobby-component"], [class*="pairing-component"], [class*="new-game"], [class*="game-over"], [class*="post-game"], [class*="searching-for-opponent"], [class*="match-maker"], [class*="matchmaker"], [class*="waiting-"]';
     const el = document.querySelector(sel);
     if (el && el.offsetParent !== null) return false;
     return true;
   }
+  function isAnalysisPage() {
+    try {
+      const p = (location.pathname || '').toLowerCase();
+      return /^\/analysis(\b|\/|-)/.test(p) || /^\/review(\b|\/)/.test(p);
+    } catch { return false; }
+  }
+  let _preGameFenStable = '';
+  let _preGameFenCheckedAt = 0;
+  function canShowArrows() {
+    if (isAnalysisPage()) return false;
+    if (!gameInProgress()) {
+      try {
+        const b = getBoard();
+        const fen = b && b.game && b.game.getFEN ? b.game.getFEN() : null;
+        const now = Date.now();
+        if (fen && fen !== _preGameFenStable) {
+          _preGameFenStable = fen;
+          _preGameFenCheckedAt = now;
+          return false;
+        }
+        if (fen && now - _preGameFenCheckedAt < 800) return false;
+      } catch {}
+    }
+    return true;
+  }
+  function canAutoplay() {
+    return !isAnalysisPage() && gameInProgress() && inActiveGame();
+  }
+  function canAutoAct() { return canShowArrows(); }
   function isMyTurn() {
     if (IS_CHESSKID) {
       const wClock = document.querySelector('.fastchess-clock.-color-white');
@@ -1601,49 +1683,85 @@
     return parts[0] + ' ' + (parts[1] || 'w');
   }
   let sfWorker = null, sfReady = false, sfCurrentMultiPV = 1;
-  let sfWorkerUrl = null;
+
+  const ENGINE_HASHES = {
+    'https://cdn.jsdelivr.net/gh/ThatKidGlitchy/chess-engines@v1/stockfish/19/stockfish.js': 'ccb130d7ff29408531c47d859a49f91d59d4f482d05a53eb1a3231a4f624c91a',
+    'https://cdn.jsdelivr.net/gh/ThatKidGlitchy/chess-engines@v1/stockfish/19/stockfish.wasm': 'ee4f115bdb2d32cadf96cada104a05b5ec257d7ad6f57582190b49bc71f096de',
+    'https://cdn.jsdelivr.net/gh/ThatKidGlitchy/chess-engines@v1/stockfish/19/stockfish.asm.js': 'c07dad9a00a89f4b1dcba3971d58d8078715556eac0212368e4aab510e1e27c9',
+    'https://cdn.jsdelivr.net/gh/ThatKidGlitchy/chess-engines@v1/stockfish/18/stockfish.js': '5243fd9b276cab7dfe3ad1d43ab9ead73568fac76468c614242977a210c4a391',
+    'https://cdn.jsdelivr.net/gh/ThatKidGlitchy/chess-engines@v1/stockfish/18/stockfish.wasm': 'a8fbc05ec6920b56d7485826dcb02c5ffd2826bcbf751cf973046f237a9096f1',
+    'https://cdn.jsdelivr.net/gh/ThatKidGlitchy/chess-engines@v1/stockfish/18/stockfish.asm.js': '5c3b0998ca263baa8da83d3ec6ff154db461f3531e45840e5ba7ad28f806427c',
+    'https://cdn.jsdelivr.net/gh/ThatKidGlitchy/chess-engines@v1/stockfish/17/stockfish.js': '1c8265e52fdaef797684b4979b42c5dcfe0350df3e11a87e48e4ec5f86e0ca5c',
+    'https://cdn.jsdelivr.net/gh/ThatKidGlitchy/chess-engines@v1/stockfish/17/stockfish.wasm': '7ca31bedd166148931a1cc84dbd8dd9cf001744e9994caf23a3c6ff4988d7086',
+    'https://cdn.jsdelivr.net/gh/ThatKidGlitchy/chess-engines@v1/stockfish/17/stockfish.asm.js': '3651fc70f951d14fdc90f7497941ab62d59c9e70b967a451a69f92b3a3f377f0',
+    'https://cdn.jsdelivr.net/gh/ThatKidGlitchy/chess-engines@v1/stockfish/16/stockfish.js': 'e2958bb89fc6ee0faedde87284bbb7e14da2ab224f06ca1bd82e62eaca87d00b',
+    'https://cdn.jsdelivr.net/gh/ThatKidGlitchy/chess-engines@v1/stockfish/16/stockfish.wasm': 'a7acf7f20cb81d755b39b3dd42a4bdfd6e8c8d3d203d9fbdc525e40e1f68df08',
+    'https://cdn.jsdelivr.net/gh/ThatKidGlitchy/chess-engines@v1/stockfish/11/stockfish.js': 'b203c697e523cc7b336c7ae3fe5057849a63c2c96f385a889512e21bc85d2003',
+    'https://cdn.jsdelivr.net/gh/ThatKidGlitchy/chess-engines@v1/stockfish/11/stockfish.wasm': 'e5f1deb483cc28bcf4dff5d3cb9abb9aee697c1fe174c60d1c5cc476da76cae8',
+    'https://cdn.jsdelivr.net/gh/ThatKidGlitchy/chess-engines@v1/stockfish/11/stockfish.asm.js': '0f2a97f09805198135a87cc4e1d317096446c410af82dfbd5124627f34d5d6f5',
+    'https://cdn.jsdelivr.net/gh/ThatKidGlitchy/chess-engines@v1/stockfish/10/stockfish.asm.js': '90e3c0639d41282e6f4cc99c3d3eb0afb67c27910d6d7546cd4f1803134258e4',
+    'https://cdn.jsdelivr.net/gh/ThatKidGlitchy/chess-engines@v1/stockfish/8/stockfish.js': '402807d5a022f37c63cefa9f7d1c24ec6cae84c496035aa28f82d883981081f9',
+    'https://cdn.jsdelivr.net/gh/ThatKidGlitchy/chess-engines@v1/lozza/11/lozza.js': 'd1faf3c5c2a1add4e93c73615dc9d1df5983b3933d8d740e0efb11f838fbd741',
+    'https://cdn.jsdelivr.net/gh/ThatKidGlitchy/chess-engines@v1.1.0/garbochess/1/garbochess.js': 'd7935a8bff0572615b14dae6b6d40169431e7e5627e499fcb10139a6bda47e16',
+    'https://cdn.jsdelivr.net/gh/ThatKidGlitchy/chess-engines@v1.1.0/p4wn/1/p4wn.js': 'd2e8939d15be88e02326afffe7870719bd5a540fd7d2f0ff3c168eb593324de8',
+  };
+  async function sha256Hex(buf) {
+    const h = await crypto.subtle.digest('SHA-256', buf);
+    const b = new Uint8Array(h);
+    let s = '';
+    for (let i = 0; i < b.length; i++) s += b[i].toString(16).padStart(2, '0');
+    return s;
+  }
+  async function verifyEngineBytes(url, buf) {
+    const expected = ENGINE_HASHES[url];
+    if (!expected) {
+      throw new Error('[Chess Assist] no pinned SHA-256 for ' + url + ' — refusing to load');
+    }
+    const actual = await sha256Hex(buf);
+    if (actual.toLowerCase() !== expected.toLowerCase()) {
+      throw new Error('SHA-256 mismatch for ' + url + ' (expected ' + expected + ', got ' + actual + ')');
+    }
+  }
 
   const ENGINES = {
     sf19: {
       label: 'Stockfish 19',
       kind: 'wasm',
       maxDepth: 24,
-      jsUrl:     'https://cdn.jsdelivr.net/gh/ThatKidGlitchy/chess-engines@main/stockfish/19/stockfish-lite-single.js',
-      wasmUrl:   'https://cdn.jsdelivr.net/gh/ThatKidGlitchy/chess-engines@main/stockfish/19/stockfish-lite-single.wasm',
-      fallbackJsUrl:   'https://cdn.jsdelivr.net/gh/ThatKidGlitchy/chess-engines@v1/stockfish/19/stockfish.js',
-      fallbackWasmUrl: 'https://cdn.jsdelivr.net/gh/ThatKidGlitchy/chess-engines@v1/stockfish/19/stockfish.wasm',
+      jsUrl: 'https://cdn.jsdelivr.net/gh/ThatKidGlitchy/chess-engines@v1/stockfish/19/stockfish.js',
+      wasmUrl: 'https://cdn.jsdelivr.net/gh/ThatKidGlitchy/chess-engines@v1/stockfish/19/stockfish.wasm',
       asmUrl: 'https://cdn.jsdelivr.net/gh/ThatKidGlitchy/chess-engines@v1/stockfish/19/stockfish.asm.js'
     },
     sf18: {
       label: 'Stockfish 18',
       kind: 'wasm',
       maxDepth: 24,
-      jsUrl:   'https://cdn.jsdelivr.net/gh/ThatKidGlitchy/chess-engines@v1/stockfish/18/stockfish.js',
+      jsUrl: 'https://cdn.jsdelivr.net/gh/ThatKidGlitchy/chess-engines@v1/stockfish/18/stockfish.js',
       wasmUrl: 'https://cdn.jsdelivr.net/gh/ThatKidGlitchy/chess-engines@v1/stockfish/18/stockfish.wasm',
-      asmUrl:  'https://cdn.jsdelivr.net/gh/ThatKidGlitchy/chess-engines@v1/stockfish/18/stockfish.asm.js'
+      asmUrl: 'https://cdn.jsdelivr.net/gh/ThatKidGlitchy/chess-engines@v1/stockfish/18/stockfish.asm.js'
     },
     sf17: {
       label: 'Stockfish 17',
       kind: 'wasm',
       maxDepth: 24,
-      jsUrl:   'https://cdn.jsdelivr.net/gh/ThatKidGlitchy/chess-engines@v1/stockfish/17/stockfish.js',
+      jsUrl: 'https://cdn.jsdelivr.net/gh/ThatKidGlitchy/chess-engines@v1/stockfish/17/stockfish.js',
       wasmUrl: 'https://cdn.jsdelivr.net/gh/ThatKidGlitchy/chess-engines@v1/stockfish/17/stockfish.wasm',
-      asmUrl:  'https://cdn.jsdelivr.net/gh/ThatKidGlitchy/chess-engines@v1/stockfish/17/stockfish.asm.js'
+      asmUrl: 'https://cdn.jsdelivr.net/gh/ThatKidGlitchy/chess-engines@v1/stockfish/17/stockfish.asm.js'
     },
     sf16: {
       label: 'Stockfish 16',
       kind: 'wasm',
       maxDepth: 24,
-      jsUrl:   'https://cdn.jsdelivr.net/gh/ThatKidGlitchy/chess-engines@v1/stockfish/16/stockfish.js',
+      jsUrl: 'https://cdn.jsdelivr.net/gh/ThatKidGlitchy/chess-engines@v1/stockfish/16/stockfish.js',
       wasmUrl: 'https://cdn.jsdelivr.net/gh/ThatKidGlitchy/chess-engines@v1/stockfish/16/stockfish.wasm'
     },
     sf11: {
       label: 'Stockfish 11',
       kind: 'wasm',
       maxDepth: 24,
-      jsUrl:   'https://cdn.jsdelivr.net/gh/ThatKidGlitchy/chess-engines@v1/stockfish/11/stockfish.js',
+      jsUrl: 'https://cdn.jsdelivr.net/gh/ThatKidGlitchy/chess-engines@v1/stockfish/11/stockfish.js',
       wasmUrl: 'https://cdn.jsdelivr.net/gh/ThatKidGlitchy/chess-engines@v1/stockfish/11/stockfish.wasm',
-      asmUrl:  'https://cdn.jsdelivr.net/gh/ThatKidGlitchy/chess-engines@v1/stockfish/11/stockfish.asm.js'
+      asmUrl: 'https://cdn.jsdelivr.net/gh/ThatKidGlitchy/chess-engines@v1/stockfish/11/stockfish.asm.js'
     },
     sf10: {
       label: 'Stockfish 10',
@@ -1669,7 +1787,7 @@
       label: 'Garbochess',
       kind: 'js',
       maxDepth: 12,
-      url: 'https://cdn.jsdelivr.net/gh/ThatKidGlitchy/chess-engines@main/garbochess/1/garbochess.js?v=4',
+      url: 'https://cdn.jsdelivr.net/gh/ThatKidGlitchy/chess-engines@v1.1.0/garbochess/1/garbochess.js',
       noMultiPV: true
     },
     p4wn: {
@@ -1677,7 +1795,7 @@
       kind: 'js',
       maxDepth: 4,
       defaultDepth: 3,
-      url: 'https://cdn.jsdelivr.net/gh/ThatKidGlitchy/chess-engines@main/p4wn/1/p4wn.js?v=3',
+      url: 'https://cdn.jsdelivr.net/gh/ThatKidGlitchy/chess-engines@v1.1.0/p4wn/1/p4wn.js',
       noMultiPV: true,
       noStop: true
     }
@@ -1720,33 +1838,6 @@
       } catch (e) { rej(e); }
     });
   }
-  // Try the same resource across multiple CDN mirrors so a single blocked/slow CDN
-  // (common for Safari users with content blockers, Private Relay, or ITP quirks)
-  // doesn't hang the engine load. Chain: jsDelivr primary → Fastly edge → raw.github.
-  async function fetchEngineWithMirrors(url, onBytes) {
-    const mirrors = [url];
-    if (/cdn\.jsdelivr\.net/.test(url)) {
-      mirrors.push(url.replace('cdn.jsdelivr.net', 'fastly.jsdelivr.net'));
-    }
-    const rawMatch = url.match(/^https:\/\/(?:cdn|fastly)\.jsdelivr\.net\/gh\/([^/]+)\/([^/@]+)@([^/]+)\/(.+)$/);
-    if (rawMatch) {
-      const [, owner, repo, ref, path] = rawMatch;
-      mirrors.push(`https://raw.githubusercontent.com/${owner}/${repo}/${ref}/${path}`);
-    }
-    let lastErr;
-    for (let i = 0; i < mirrors.length; i++) {
-      const mirrorUrl = mirrors[i];
-      try {
-        if (i > 0) console.warn('[Chess Assist] retrying from mirror ' + (i + 1) + '/' + mirrors.length + ':', mirrorUrl);
-        return await fetchWithProgress(mirrorUrl, onBytes);
-      } catch (e) {
-        lastErr = e;
-        console.warn('[Chess Assist] mirror ' + (i + 1) + ' failed:', mirrorUrl, (e && e.message) || e);
-      }
-    }
-    throw lastErr || new Error('all mirrors failed for ' + url);
-  }
-
   async function fetchWithProgress(url, onBytes) {
     const TIMEOUT_MS = 60000;
     let ctrl = null, timer = null;
@@ -1779,6 +1870,7 @@
     }
   }
   let _initP = null;
+  let _silentReinit = false;
   async function initEngine() {
     if (sfReady) return;
     if (_initP) return _initP;
@@ -1791,6 +1883,8 @@
   async function _doInitEngine() {
     if (sfWorker) return;
     const engine = ENGINES[currentEngine] || ENGINES['sf19'];
+    const _silent = _silentReinit;
+    const _show = _silent ? () => {} : showLoadingOverlay;
     try {
       if (engine.kind === 'wasm') {
         let jsBytes = 0, jsTotal = 0, wasmBytes = 0, wasmTotal = 0;
@@ -1798,21 +1892,23 @@
           const total = jsTotal + wasmTotal;
           if (total > 0) {
             const pct = (jsBytes + wasmBytes) / total * 100;
-            showLoadingOverlay(null, pct);
+            _show(null, pct);
           }
         };
-        const [jsBuf, wasmBuf] = await Promise.all([ fetchEngineWithMirrors(engine.jsUrl, (r, t) => {
+        const [jsBuf, wasmBuf] = await Promise.all([ fetchWithProgress(engine.jsUrl, (r, t) => {
           jsBytes = r;
           jsTotal = t;
           updateProgress();
-        }), fetchEngineWithMirrors(engine.wasmUrl, (r, t) => {
+        }), fetchWithProgress(engine.wasmUrl, (r, t) => {
           wasmBytes = r;
           wasmTotal = t;
           updateProgress();
         }) ]);
+        await verifyEngineBytes(engine.jsUrl, jsBuf);
+        await verifyEngineBytes(engine.wasmUrl, wasmBuf);
         const jsCode = (new TextDecoder).decode(jsBuf);
-        showLoadingOverlay(null, 100);
-        const boot = 'try{self.addEventListener("error",function(ev){try{self.postMessage("info string worker error: "+(ev.message||(ev.error&&ev.error.message)||ev));}catch(_){}});}catch(_){}self.onmessage=function(e){if(e.data&&e.data.type==="init"){self.onmessage=null;try{var w=e.data.wasm,done=false,of=self.fetch;self.fetch=function(u,o){if(!done){done=true;return Promise.resolve(new Response(w,{status:200,headers:{"Content-Type":"application/wasm"}}))}return of.call(self,u,o)};try{importScripts(URL.createObjectURL(new Blob([e.data.js],{type:"application/javascript"})));}catch(err){self.postMessage("info string importScripts failed: "+(err&&err.message||err));throw err;}if(!self.onmessage&&typeof Stockfish==="function"){try{Promise.resolve(Stockfish()).then(function(sf){if(sf&&sf.addMessageListener){sf.addMessageListener(function(line){self.postMessage(line);});self.onmessage=function(ev){try{sf.postMessage(ev.data);}catch(err){}};}}).catch(function(err){self.postMessage("info string Stockfish init error: "+(err&&err.message||err));});}catch(err){self.postMessage("info string Stockfish boot error: "+(err&&err.message||err));}}}catch(err){self.postMessage("info string worker init exception: "+(err&&err.message||err));}}};';
+        _show(null, 100);
+        const boot = 'try{if(typeof SharedArrayBuffer==="undefined"){self.SharedArrayBuffer=function(){throw new Error("SAB disabled");};self.SharedArrayBuffer.prototype={};}else{try{new SharedArrayBuffer(1);}catch(_e){try{delete self.SharedArrayBuffer;}catch(_){self.SharedArrayBuffer=void 0;}}}}catch(_){}self.onmessage=function(e){if(e.data&&e.data.type==="init"){self.onmessage=null;var w=e.data.wasm,done=false,of=self.fetch;self.fetch=function(u,o){if(!done){done=true;return Promise.resolve(new Response(w,{status:200,headers:{"Content-Type":"application/wasm"}}))}return of.call(self,u,o)};importScripts(URL.createObjectURL(new Blob([e.data.js],{type:"application/javascript"})));if(!self.onmessage&&typeof Stockfish==="function"){try{Promise.resolve(Stockfish()).then(function(sf){if(sf&&sf.addMessageListener){sf.addMessageListener(function(line){self.postMessage(line);});self.onmessage=function(ev){try{sf.postMessage(ev.data);}catch(err){}};}}).catch(function(err){self.postMessage("info string Stockfish init error: "+err);});}catch(err){self.postMessage("info string Stockfish boot error: "+err);}}}};';
         sfWorker = new Worker(URL.createObjectURL(new Blob([ boot ], {
           type: 'application/javascript'
         })));
@@ -1822,22 +1918,22 @@
           js: jsCode
         }, [ wasmBuf ]);
       } else {
-        const buf = await fetchEngineWithMirrors(engine.url, (r, t) => {
-          if (t > 0) showLoadingOverlay(null, r / t * 100);
+        const buf = await fetchWithProgress(engine.url, (r, t) => {
+          if (t > 0) _show(null, r / t * 100);
         });
+        await verifyEngineBytes(engine.url, buf);
         const code = (new TextDecoder).decode(buf);
-        showLoadingOverlay(null, 100);
-        const jsPrefix = 'try{self.addEventListener("error",function(ev){try{self.postMessage("info string worker error: "+(ev.message||(ev.error&&ev.error.message)||ev));}catch(_){}});}catch(_){}\n';
+        _show(null, 100);
+        const jsPrefix = 'try{if(typeof SharedArrayBuffer!=="undefined"){try{new SharedArrayBuffer(1);}catch(_e){try{delete self.SharedArrayBuffer;}catch(_){self.SharedArrayBuffer=void 0;}}}self.addEventListener("error",function(ev){try{self.postMessage("info string worker error: "+(ev.message||ev));}catch(_){}});}catch(_){}\n';
         sfWorker = new Worker(URL.createObjectURL(new Blob([ jsPrefix + code ], {
           type: 'application/javascript'
         })));
       }
-      // Primary attempt — fast timeout so we can fall back to older wasm/asm quickly on Safari.
-      await uciCommand('uci', 'uciok', engine.kind === 'wasm' && engine.fallbackJsUrl ? 15000 : 6e4);
+      await uciCommand('uci', 'uciok');
       uciSend('setoption name Hash value ' + (engine.hash || 64));
       sfCurrentMultiPV = 1;
       if (!engine.noMultiPV) uciSend('setoption name MultiPV value 1');
-      await uciCommand('isready', 'readyok', engine.kind === 'wasm' && engine.fallbackJsUrl ? 15000 : 6e4);
+      await uciCommand('isready', 'readyok');
       sfReady = true;
       sfWorker.onerror = handleWorkerCrash;
       hideLoadingOverlay();
@@ -1849,40 +1945,12 @@
         if (sfWorker) sfWorker.terminate();
       } catch {}
       sfWorker = null;
-      // Fallback 1 (wasm): the engine's older stockfish.{js,wasm} pair.
-      if (engine.kind === 'wasm' && engine.fallbackJsUrl && engine.fallbackWasmUrl) {
-        try {
-          const [jsBuf, wasmBuf] = await Promise.all([
-            fetchEngineWithMirrors(engine.fallbackJsUrl, () => {}),
-            fetchEngineWithMirrors(engine.fallbackWasmUrl, () => {})
-          ]);
-          const jsCode = (new TextDecoder).decode(jsBuf);
-          const boot = 'try{self.addEventListener("error",function(ev){try{self.postMessage("info string worker error: "+(ev.message||(ev.error&&ev.error.message)||ev));}catch(_){}});}catch(_){}self.onmessage=function(e){if(e.data&&e.data.type==="init"){self.onmessage=null;try{var w=e.data.wasm,done=false,of=self.fetch;self.fetch=function(u,o){if(!done){done=true;return Promise.resolve(new Response(w,{status:200,headers:{"Content-Type":"application/wasm"}}))}return of.call(self,u,o)};try{importScripts(URL.createObjectURL(new Blob([e.data.js],{type:"application/javascript"})));}catch(err){self.postMessage("info string importScripts failed: "+(err&&err.message||err));throw err;}if(!self.onmessage&&typeof Stockfish==="function"){try{Promise.resolve(Stockfish()).then(function(sf){if(sf&&sf.addMessageListener){sf.addMessageListener(function(line){self.postMessage(line);});self.onmessage=function(ev){try{sf.postMessage(ev.data);}catch(err){}};}}).catch(function(err){self.postMessage("info string Stockfish init error: "+(err&&err.message||err));});}catch(err){self.postMessage("info string Stockfish boot error: "+(err&&err.message||err));}}}catch(err){self.postMessage("info string worker init exception: "+(err&&err.message||err));}}};';
-          sfWorker = new Worker(URL.createObjectURL(new Blob([ boot ], { type: 'application/javascript' })));
-          sfWorker.postMessage({ type: 'init', wasm: wasmBuf, js: jsCode }, [ wasmBuf ]);
-          await uciCommand('uci', 'uciok', 20000);
-          uciSend('setoption name Hash value ' + (engine.hash || 64));
-          sfCurrentMultiPV = 1;
-          if (!engine.noMultiPV) uciSend('setoption name MultiPV value 1');
-          await uciCommand('isready', 'readyok', 20000);
-          sfReady = true;
-          sfWorker.onerror = handleWorkerCrash;
-          lastEngineResponse = Date.now();
-          installReadyokListener();
-          hideLoadingOverlay();
-          return;
-        } catch (eFallback) {
-          console.warn('[Chess Assist] wasm fallback failed:', eFallback);
-          try { if (sfWorker) sfWorker.terminate(); } catch {}
-          sfWorker = null;
-        }
-      }
-      // Fallback 2 (wasm): asm.js single-file build.
       if (engine.kind === 'wasm' && engine.asmUrl) {
         try {
-          const asmBuf = await fetchEngineWithMirrors(engine.asmUrl, () => {});
+          const asmBuf = await fetchWithProgress(engine.asmUrl, () => {});
+          await verifyEngineBytes(engine.asmUrl, asmBuf);
           const code = (new TextDecoder).decode(asmBuf);
-          const jsPrefix = 'try{self.addEventListener("error",function(ev){try{self.postMessage("info string worker error: "+(ev.message||(ev.error&&ev.error.message)||ev));}catch(_){}});}catch(_){}\n';
+          const jsPrefix = 'try{if(typeof SharedArrayBuffer!=="undefined"){try{new SharedArrayBuffer(1);}catch(_e){try{delete self.SharedArrayBuffer;}catch(_){self.SharedArrayBuffer=void 0;}}}self.addEventListener("error",function(ev){try{self.postMessage("info string worker error: "+(ev.message||ev));}catch(_){}});}catch(_){}\n';
           sfWorker = new Worker(URL.createObjectURL(new Blob([ jsPrefix + code ], {
             type: 'application/javascript'
           })));
@@ -2017,6 +2085,7 @@
     const now = Date.now();
     if (now - _crashWindowStart > 60000) { _crashWindowStart = now; _crashCount = 0; }
     _crashCount++;
+    if (pendingQuery && pendingQuery.fen) _crashedFens.add(pendingQuery.fen);
     if (_crashCount > 3) {
       console.warn('[Chess Assist] Engine crashed ' + _crashCount + ' times in 60s — giving up');
       hideLoadingOverlay();
@@ -2050,7 +2119,10 @@
     _initP = null;
     fenCache.clear();
     lastEngineResponse = Date.now();
-    initEngine().catch(err => console.warn('[Chess Assist] restart failed:', err));
+    _silentReinit = true;
+    initEngine()
+      .catch(err => console.warn('[Chess Assist] restart failed:', err))
+      .finally(() => { _silentReinit = false; });
   }
   let lastEngineResponse = Date.now();
   setInterval(() => {
@@ -2065,7 +2137,7 @@
   function uciSend(cmd) {
     if (sfWorker) sfWorker.postMessage(cmd);
   }
-  function uciCommand(cmd, waitFor, timeoutMs) {
+  function uciCommand(cmd, waitFor) {
     return new Promise((resolve, reject) => {
       const worker = sfWorker;
       if (!worker) {
@@ -2077,7 +2149,7 @@
           worker.removeEventListener('message', handler);
         } catch {}
         reject(new Error('UCI timeout waiting for ' + waitFor));
-      }, timeoutMs || 6e4);
+      }, 1e4);
       const handler = e => {
         lastEngineResponse = Date.now();
         if (typeof e.data === 'string' && e.data.startsWith(waitFor)) {
@@ -2097,8 +2169,29 @@
   let activeSearchHandler = null;
   let activeSearchTimeout = null;
   let activeSearchResolve = null;
+  const _crashedFens = new Set();
+  function _isValidFen(fen) {
+    if (typeof fen !== 'string') return false;
+    const parts = fen.trim().split(/\s+/);
+    if (parts.length < 2) return false;
+    const [pos, side] = parts;
+    if (side !== 'w' && side !== 'b') return false;
+    const ranks = pos.split('/');
+    if (ranks.length !== 8) return false;
+    for (const r of ranks) {
+      let sum = 0;
+      for (const c of r) {
+        if (c >= '1' && c <= '8') sum += +c;
+        else if ('pnbrqkPNBRQK'.includes(c)) sum += 1;
+        else return false;
+      }
+      if (sum !== 8) return false;
+    }
+    return true;
+  }
   function queryLocal(fen, depth, multiPV) {
     multiPV = multiPV || 1;
+    if (!_isValidFen(fen) || _crashedFens.has(fen)) return Promise.resolve([]);
     const cached = getCachedEval(fen, multiPV);
     if (cached) {
       const _expSide = fen.split(' ')[1];
@@ -2191,7 +2284,7 @@
         activeSearchHandler = null;
         const best = line.split(/\s+/)[1];
         if (best && best.length >= 4 && !moves[1]) moves[1] = {
-          move: best.slice(0, 4),
+          move: best.slice(0, 5),
           cp: null
         };
         let results = Object.entries(moves).sort((a, b) => a[0] - b[0]).map(e => e[1]);
@@ -2225,7 +2318,7 @@
               } else cp = parseInt(parts[1]);
             }
             moves[pvIdx] = {
-              move: mv.slice(0, 4),
+              move: mv.slice(0, 5),
               cp,
               mate
             };
@@ -2246,7 +2339,7 @@
               } else cp = parseInt(parts[1]);
             }
             moves[1] = {
-              move: mv.slice(0, 4),
+              move: mv.slice(0, 5),
               cp,
               mate
             };
@@ -2431,6 +2524,8 @@
   }
   function applyPromoRing() {
     if (window.chessHelper && window.chessHelper.autoPlay) { hidePromoRing(); return; }
+    if (uiHidden) { hidePromoRing(); return; }
+    if (!window.chessHelper || !window.chessHelper.showArrow) { hidePromoRing(); return; }
     const promoWin = document.querySelector('.promotion-window, .promotion-area, [class*="promotion"]');
     if (!promoWin) { hidePromoRing(); return; }
     const style = getComputedStyle(promoWin);
@@ -2867,6 +2962,14 @@
   let _lastSyncDetection = 0, _lastInActive = false, _lastGip = false;
   async function tick() {
     if (!window.chessHelper.autoPlay && !window.chessHelper.showArrow && !window.chessHelper.hiddenArrow && !window.chessHelper.showOpponent && !window.chessHelper.showEval && !window.chessHelper.detection && !window.chessHelper.voice && !window.chessHelper.streamer) return;
+    if (!canShowArrows()) {
+      try { clearArrows(); } catch {}
+      try { clearShading(); } catch {}
+      try { clearOpponentArrow(); } catch {}
+      lastFen = '';
+      lastOppFen = '';
+      return;
+    }
     const _active = inActiveGame();
     if (_active && !_lastInActive && window.chessHelper.autoPlay) {
       lastFen = '';
@@ -3468,22 +3571,22 @@
       <div id="ch-depth-elo" style="font-size:10px;color:rgba(255,255,255,0.4);text-align:right;margin-top:2px;letter-spacing:0.3px;">≈ 3350 ELO</div>
     </div>
     <div>
-      <div class="ch-row"><span class="ch-label" data-i18n="showArrow">Show best move</span><span class="ch-info" data-tip="arrow">i</span><span class="ch-keybind" data-bind="arrow" data-i18n="pressKeys">Press keys...</span><label class="ch-switch"><input type="checkbox" id="ch-arrow"><span class="ch-slider"></span></label></div>
+      <div class="ch-row"><span class="ch-label" data-i18n="showArrow">Show best move</span><span class="ch-info" data-tip="arrow">i</span><label class="ch-switch"><input type="checkbox" id="ch-arrow"><span class="ch-slider"></span></label></div>
       <div class="ch-tooltip" id="tip-arrow" data-i18n="tipArrow">Draws a green arrow on the board showing the best move the engine found.</div>
     </div>
     <div>
-      <div class="ch-row"><span class="ch-label" data-i18n="hiddenArrow">Hidden arrows</span><span class="ch-info" data-tip="hidden">i</span><span class="ch-keybind" data-bind="hidden" data-i18n="pressKeys">Press keys...</span><label class="ch-switch"><input type="checkbox" id="ch-hidden"><span class="ch-slider"></span></label></div>
+      <div class="ch-row"><span class="ch-label" data-i18n="hiddenArrow">Hidden arrows</span><span class="ch-info" data-tip="hidden">i</span><label class="ch-switch"><input type="checkbox" id="ch-hidden"><span class="ch-slider"></span></label></div>
       <div class="ch-tooltip" id="tip-hidden" data-i18n="tipHidden">Darkens the from/to squares instead of drawing an arrow. Use the Darkness slider to pick how strong — lower is subtler, higher is easier to read. Overrides the green arrow when both are on.</div>
       <div id="ch-hidden-controls" style="display:none">
         <div class="ch-depth-row" style="margin-top:6px"><span class="ch-depth-label" style="font-size:12px;" data-i18n="darkness">Darkness</span><input type="range" class="ch-range" id="ch-hidden-darkness" min="2" max="50" value="7"><span class="ch-depth-val" id="ch-hidden-darkness-val" style="font-size:12px;">7%</span></div>
       </div>
     </div>
     <div>
-      <div class="ch-row"><span class="ch-label" data-i18n="auto">Auto-play</span><span class="ch-info" data-tip="auto">i</span><span class="ch-keybind" data-bind="auto" data-i18n="pressKeys">Press keys...</span><label class="ch-switch"><input type="checkbox" id="ch-auto"><span class="ch-slider"></span></label></div>
+      <div class="ch-row"><span class="ch-label" data-i18n="auto">Auto-play</span><span class="ch-info" data-tip="auto">i</span><label class="ch-switch"><input type="checkbox" id="ch-auto"><span class="ch-slider"></span></label></div>
       <div class="ch-tooltip" id="tip-auto" data-i18n="tipAuto">Automatically plays the best move for you when it's your turn. Uses anti-repetition to avoid repeating the same moves.</div>
     </div>
     <div>
-      <div class="ch-row"><span class="ch-label" data-i18n="delay">Move delay</span><span class="ch-info" data-tip="delay">i</span><span class="ch-keybind" data-bind="delay" data-i18n="pressKeys">Press keys...</span><label class="ch-switch"><input type="checkbox" id="ch-delay-toggle"><span class="ch-slider"></span></label></div>
+      <div class="ch-row"><span class="ch-label" data-i18n="delay">Move delay</span><span class="ch-info" data-tip="delay">i</span><label class="ch-switch"><input type="checkbox" id="ch-delay-toggle"><span class="ch-slider"></span></label></div>
       <div class="ch-tooltip" id="tip-delay" data-i18n="tipDelay">Random delay before auto-play makes a move, so it looks like a human thinking. Set a min and max range in seconds. Off by default — the engine moves as soon as it finishes calculating.</div>
       <div id="ch-delay-sliders" style="display:none">
         <div class="ch-depth-row" style="margin-top:6px"><span class="ch-depth-label" data-i18n="min">Min</span><input type="range" class="ch-range" id="ch-delay-min" min="0" max="15" value="1" step="0.5"><span class="ch-depth-val" id="ch-delay-min-val">1s</span></div>
@@ -3491,22 +3594,19 @@
       </div>
     </div>
     <div>
-      <div class="ch-row"><span class="ch-label" data-i18n="eval">Win percent</span><span class="ch-info" data-tip="eval">i</span><span class="ch-keybind" data-bind="eval" data-i18n="pressKeys">Press keys...</span><label class="ch-switch"><input type="checkbox" id="ch-eval"><span class="ch-slider"></span></label></div>
+      <div class="ch-row"><span class="ch-label" data-i18n="eval">Win percent</span><span class="ch-info" data-tip="eval">i</span><label class="ch-switch"><input type="checkbox" id="ch-eval"><span class="ch-slider"></span></label></div>
       <div class="ch-tooltip" id="tip-eval" data-i18n="tipEval">Shows a live win probability bar next to the panel. Updates every position using the selected engine's centipawn evaluation.</div>
     </div>
-    <div class="ch-row" style="margin-top:2px;"><button class="ch-btn ch-btn-primary" id="ch-analyze" style="flex:1;" data-i18n="analyze">Analyze once</button><span class="ch-keybind" data-bind="analyze" style="margin-left:8px;" data-i18n="pressKeys">Press keys...</span></div>
-    <div>
-      <div class="ch-row" style="margin-top:2px"><span class="ch-label" style="flex:0 0 auto;" data-i18n="hide">Hide all</span><span class="ch-info" data-tip="hide">i</span><span class="ch-keybind" data-bind="hide" style="margin-left:auto;" data-i18n="pressKeys">Press keys...</span></div>
-      <div class="ch-tooltip" id="tip-hide" data-i18n="tipHide">Hides everything — the icon, panel, arrows, and shading — and pauses auto-play / arrows / voice until you unhide. The hidden state now persists across page reloads. If you ever forget the keybind, open the browser console (F12) after loading the script and it will print the current hide keybind.</div>
-    </div>
+    <div class="ch-row" style="margin-top:2px;"><button class="ch-btn ch-btn-primary" id="ch-analyze" style="flex:1;" data-i18n="analyze">Analyze once</button></div>
+    <div>    </div>
     </div>
     <div class="ch-gameplay-page" data-page="2">
     <div>
-      <div class="ch-row"><span class="ch-label" data-i18n="opponent">Opponent's best</span><span class="ch-info" data-tip="opponent">i</span><span class="ch-keybind" data-bind="opponent" data-i18n="pressKeys">Press keys...</span><label class="ch-switch"><input type="checkbox" id="ch-opponent"><span class="ch-slider"></span></label></div>
+      <div class="ch-row"><span class="ch-label" data-i18n="opponent">Opponent's best</span><span class="ch-info" data-tip="opponent">i</span><label class="ch-switch"><input type="checkbox" id="ch-opponent"><span class="ch-slider"></span></label></div>
       <div class="ch-tooltip" id="tip-opponent" data-i18n="tipOpponent">Shows a red arrow for the opponent's best reply to the current position. Helps you anticipate what they'll play next.</div>
     </div>
     <div>
-      <div class="ch-row"><span class="ch-label" data-i18n="voice">Voice moves</span><span class="ch-info" data-tip="voice">i</span><span class="ch-keybind" data-bind="voice" data-i18n="pressKeys">Press keys...</span><label class="ch-switch"><input type="checkbox" id="ch-voice"><span class="ch-slider"></span></label></div>
+      <div class="ch-row"><span class="ch-label" data-i18n="voice">Voice moves</span><span class="ch-info" data-tip="voice">i</span><label class="ch-switch"><input type="checkbox" id="ch-voice"><span class="ch-slider"></span></label></div>
       <div class="ch-tooltip" id="tip-voice" data-i18n="tipVoice">Speaks the best move through your headphones each turn. Nothing shows on screen and no arrows need to be drawn — if anyone's watching your screen they can't spot it. Uses your browser's built-in voices; pick voice, speed, and volume below.</div>
       <div id="ch-voice-sliders" style="display:none">
         <div style="margin-top:6px;"><div style="font-size:11px;color:rgba(255,255,255,0.5);margin-bottom:4px;" data-i18n="voiceLabel">Voice</div>
@@ -3517,15 +3617,15 @@
         </div>
         <div class="ch-depth-row" style="margin-top:6px"><span class="ch-depth-label" data-i18n="speed">Speed</span><input type="range" class="ch-range" id="ch-voice-rate" min="0.5" max="2" value="1" step="0.1"><span class="ch-depth-val" id="ch-voice-rate-val">1.0</span></div>
         <div class="ch-depth-row" style="margin-top:4px"><span class="ch-depth-label" data-i18n="vol">Vol</span><input type="range" class="ch-range" id="ch-voice-vol" min="0" max="1" value="1" step="0.05"><span class="ch-depth-val" id="ch-voice-vol-val">100%</span></div>
-        <div class="ch-row" style="margin-top:6px;"><button class="ch-btn" id="ch-voice-test" style="flex:1;" data-i18n="sayOnce">Say once</button><span class="ch-keybind" data-bind="voiceRepeat" style="margin-left:8px;" data-i18n="pressKeys">Press keys...</span></div>
+        <div class="ch-row" style="margin-top:6px;"><button class="ch-btn" id="ch-voice-test" style="flex:1;" data-i18n="sayOnce">Say once</button></div>
       </div>
     </div>
     <div>
-      <div class="ch-row"><span class="ch-label" data-i18n="streamer">Streamer mode</span><span class="ch-info" data-tip="streamer">i</span><span class="ch-keybind" data-bind="streamer" data-i18n="pressKeys">Press keys...</span><label class="ch-switch"><input type="checkbox" id="ch-streamer"><span class="ch-slider"></span></label></div>
+      <div class="ch-row"><span class="ch-label" data-i18n="streamer">Streamer mode</span><span class="ch-info" data-tip="streamer">i</span><label class="ch-switch"><input type="checkbox" id="ch-streamer"><span class="ch-slider"></span></label></div>
       <div class="ch-tooltip" id="tip-streamer" data-i18n="tipStreamer">Shows the best move as a floating text pill instead of an arrow. Drag it off your capture area or behind your stream overlay so viewers can't see it. Resize with the slider.</div>
       <div id="ch-streamer-controls" style="display:none">
         <div class="ch-depth-row" style="margin-top:6px"><span class="ch-depth-label" data-i18n="size">Size</span><input type="range" class="ch-range" id="ch-streamer-size" min="12" max="60" value="22"><span class="ch-depth-val" id="ch-streamer-size-val">22</span></div>
-        <div class="ch-row" style="margin-top:6px;"><button class="ch-btn" id="ch-streamer-reset" style="flex:1;" data-i18n="center">Center on screen</button><span class="ch-keybind" data-bind="streamerCenter" style="margin-left:8px;" data-i18n="pressKeys">Press keys...</span></div>
+        <div class="ch-row" style="margin-top:6px;"><button class="ch-btn" id="ch-streamer-reset" style="flex:1;" data-i18n="center">Center on screen</button></div>
       </div>
     </div>
     </div>
@@ -3668,14 +3768,10 @@
         </select>
         <div class="ch-tooltip" id="tip-engine" data-i18n="tipEngine">Which engine picks the moves. Stockfish 19 is the current default and strongest. Older Stockfish versions (8, 10, 11, 16, 17, 18) are lighter and faster on slow devices. Lozza 11 and Garbochess are pure JavaScript — slower but zero load time; their depth slider auto-caps at 12. p4wn is a deliberately weak pure-JS engine (depth capped at 4) for simulating a low-rated opponent.</div>
       </div>
-      <div class="ch-section-head" data-i18n="keybinds">Keybinds</div>
-      <div>
-        <button class="ch-btn" id="ch-reset-binds" style="width:100%;padding:8px 0;background:rgba(255,255,255,0.06);color:rgba(255,255,255,0.85);border:1px solid rgba(255,255,255,0.1);border-radius:8px;font-family:var(--ch-font);font-size:12px;font-weight:600;cursor:pointer;transition:all .15s;" data-i18n="resetBinds">Reset all keybinds</button>
-      </div>
       <div class="ch-section-head" data-i18n="session">Session</div>
       <div>
         <div class="ch-row"><span class="ch-label" data-i18n="saveOnReload">Save on reload</span><span class="ch-info" data-tip="persist">i</span><label class="ch-switch"><input type="checkbox" id="ch-persist"><span class="ch-slider"></span></label></div>
-        <div class="ch-tooltip" id="tip-persist" data-i18n="tipPersist">When on, your settings (toggles, depth, keybinds, position) persist across page reloads. Turn off to make changes only for this session.</div>
+        <div class="ch-tooltip" id="tip-persist" data-i18n="tipPersist">When on, your settings (toggles, depth, position) persist across page reloads. Turn off to make changes only for this session.</div>
       </div>
     </div>
     <div class="ch-settings-page" data-page="2">
@@ -3775,12 +3871,11 @@
   function showUnsupportedHostWarning() {
     try {
       if (document.getElementById('ch-unsupported-backdrop')) return;
-      const title = t('unsupTitle');
-      const body  = t('unsupBody');
-      const ok    = t('unsupOk');
+      const title = tEsc('unsupTitle');
+      const ok    = tEsc('unsupOk');
       const linkCC = '<a href="https://www.chess.com" target="_blank" rel="noopener noreferrer" style="color:#81b64c;text-decoration:underline;font-weight:600;">chess.com</a>';
       const linkCK = '<a href="https://www.chesskid.com" target="_blank" rel="noopener noreferrer" style="color:#81b64c;text-decoration:underline;font-weight:600;">chesskid.com</a>';
-      const bodyHtml = body.replace('{chesscom}', linkCC).replace('{chesskid}', linkCK);
+      const bodyHtml = tEsc('unsupBody').replace('{chesscom}', linkCC).replace('{chesskid}', linkCK);
       const backdrop = document.createElement('div');
       backdrop.id = 'ch-unsupported-backdrop';
       backdrop.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,0.6);z-index:2147483647;display:flex;align-items:center;justify-content:center;backdrop-filter:blur(4px);font-family:var(--ch-font);';
@@ -3869,11 +3964,11 @@
         </div>` : '';
       backdrop.innerHTML = `
         <div id="ch-whatsnew-modal" role="dialog" aria-modal="true" aria-labelledby="ch-whatsnew-title">
-          <h2 id="ch-whatsnew-title">${t('wnTitle')} v${CURRENT_VERSION}</h2>
-          <div class="ch-wn-sub">${t('wnSub')}</div>
+          <h2 id="ch-whatsnew-title">${tEsc('wnTitle')} v${CURRENT_VERSION}</h2>
+          <div class="ch-wn-sub">${tEsc('wnSub')}</div>
           ${pager}
-          <ul class="ch-wn-list">${items.map(it => `<li>${it}</li>`).join('')}</ul>
-          <button id="ch-whatsnew-ok">${t('wnOk')}</button>
+          <ul class="ch-wn-list">${items.map(it => `<li>${sanitizeChangelogBullet(it)}</li>`).join('')}</ul>
+          <button id="ch-whatsnew-ok">${tEsc('wnOk')}</button>
         </div>`;
       const list = backdrop.querySelector('.ch-wn-list');
       if (list && dir) {
@@ -4022,6 +4117,9 @@
   const skinStyleEl = document.createElement('style');
   skinStyleEl.id = 'ch-custom-skins';
   document.head.appendChild(skinStyleEl);
+  function cssUrl(u) {
+    return String(u).replace(/\\/g, '\\\\').replace(/"/g, '\\"').replace(/\r?\n/g, '');
+  }
   const _originalPieceUrlCache = {};
   function primePieceUrlCache() {
     const codes = SKIN_CODES.slice(0, 12);
@@ -4086,7 +4184,7 @@
             if (!savedSkins[c]) continue;
             board.querySelectorAll(`.piece.${c}`).forEach(el => {
               if (el.dataset.chSkin === savedSkins[c]) return;
-              el.style.setProperty('background-image', `url("${savedSkins[c]}")`, 'important');
+              el.style.setProperty('background-image', `url("${cssUrl(savedSkins[c])}")`, 'important');
               el.style.setProperty('background-repeat', 'no-repeat', 'important');
               el.style.setProperty('background-position', 'center center', 'important');
               el.style.setProperty('background-origin', 'content-box', 'important');
@@ -4094,8 +4192,8 @@
               el.style.setProperty('padding', '0', 'important');
               if (skinMaskMode) {
                 const orig = getOriginalPieceUrl(c);
-                el.style.setProperty('-webkit-mask-image', `url("${orig}")`, 'important');
-                el.style.setProperty('mask-image', `url("${orig}")`, 'important');
+                el.style.setProperty('-webkit-mask-image', `url("${cssUrl(orig)}")`, 'important');
+                el.style.setProperty('mask-image', `url("${cssUrl(orig)}")`, 'important');
                 el.style.setProperty('-webkit-mask-size', 'contain', 'important');
                 el.style.setProperty('mask-size', 'contain', 'important');
                 el.style.setProperty('-webkit-mask-repeat', 'no-repeat', 'important');
@@ -4131,13 +4229,14 @@
       const sel = `.piece.${c}`;
       if (skinMaskMode) {
         const orig = getOriginalPieceUrl(c);
-        css += `${sel}{-webkit-mask-image:url("${orig}")!important;mask-image:url("${orig}")!important;-webkit-mask-size:contain!important;mask-size:contain!important;-webkit-mask-repeat:no-repeat!important;mask-repeat:no-repeat!important;-webkit-mask-position:center!important;mask-position:center!important;-webkit-mask-origin:content-box!important;mask-origin:content-box!important;background-image:url("${savedSkins[c]}")!important;background-size:cover!important;background-position:center!important;background-repeat:no-repeat!important;background-origin:content-box!important;background-clip:content-box!important;padding:0!important;animation:none!important;transform-origin:center center!important}\n`;
+        const eo = cssUrl(orig), es = cssUrl(savedSkins[c]);
+        css += `${sel}{-webkit-mask-image:url("${eo}")!important;mask-image:url("${eo}")!important;-webkit-mask-size:contain!important;mask-size:contain!important;-webkit-mask-repeat:no-repeat!important;mask-repeat:no-repeat!important;-webkit-mask-position:center!important;mask-position:center!important;-webkit-mask-origin:content-box!important;mask-origin:content-box!important;background-image:url("${es}")!important;background-size:cover!important;background-position:center!important;background-repeat:no-repeat!important;background-origin:content-box!important;background-clip:content-box!important;padding:0!important;animation:none!important;transform-origin:center center!important}\n`;
       } else {
-        css += `${sel}{background-image:url("${savedSkins[c]}")!important;background-size:contain!important;background-repeat:no-repeat!important;background-position:center center!important;background-origin:content-box!important;background-clip:content-box!important;padding:0!important;animation:none!important;transform-origin:center center!important}\n`;
+        css += `${sel}{background-image:url("${cssUrl(savedSkins[c])}")!important;background-size:contain!important;background-repeat:no-repeat!important;background-position:center center!important;background-origin:content-box!important;background-clip:content-box!important;padding:0!important;animation:none!important;transform-origin:center center!important}\n`;
       }
     }
     if (savedSkins.board) {
-      css += `wc-chess-board,chess-board,.board,#board-vs-personalities,#board-single,#board-board{background-image:url("${savedSkins.board}")!important;background-size:cover!important;background-position:center!important}\n`;
+      css += `wc-chess-board,chess-board,.board,#board-vs-personalities,#board-single,#board-board{background-image:url("${cssUrl(savedSkins.board)}")!important;background-size:cover!important;background-position:center!important}\n`;
     }
     skinStyleEl.textContent = css;
     const board = getBoard();
@@ -4162,7 +4261,7 @@
       const bgSize = skinMaskMode ? '12.5% 12.5%' : 'cover';
       const bgPos = skinMaskMode ? '0 0' : 'center';
       const bgRepeat = skinMaskMode ? 'round' : 'repeat';
-      div.style.cssText = `position:absolute;inset:0;pointer-events:none;z-index:1;background-image:url("${url}");background-size:${bgSize};background-position:${bgPos};background-repeat:${bgRepeat};-webkit-mask-image:${grad};mask-image:${grad};-webkit-mask-size:25% 25%;mask-size:25% 25%;`;
+      div.style.cssText = `position:absolute;inset:0;pointer-events:none;z-index:1;background-image:url("${cssUrl(url)}");background-size:${bgSize};background-position:${bgPos};background-repeat:${bgRepeat};-webkit-mask-image:${grad};mask-image:${grad};-webkit-mask-size:25% 25%;mask-size:25% 25%;`;
       board.appendChild(div);
     };
     if (savedSkins.lightTiles) create(savedSkins.lightTiles, true);
@@ -4172,7 +4271,7 @@
     panel.querySelectorAll('.ch-skin-tile').forEach(tile => {
       const code = tile.dataset.skin;
       if (savedSkins[code]) {
-        tile.style.backgroundImage = `url("${savedSkins[code]}")`;
+        tile.style.backgroundImage = `url("${cssUrl(savedSkins[code])}")`;
         tile.classList.add('has-skin');
       } else {
         tile.style.backgroundImage = '';
@@ -4257,9 +4356,9 @@
   });
   setSkinsPage(1);
   const PREMADE_BASES = [
-    'https://fastly.jsdelivr.net/gh/ThatKidGlitchy/chess-engines@main',
+    'https://raw.githubusercontent.com/ThatKidGlitchy/chess-engines/main',
     'https://cdn.jsdelivr.net/gh/ThatKidGlitchy/chess-engines@main',
-    'https://raw.githubusercontent.com/ThatKidGlitchy/chess-engines/main'
+    'https://fastly.jsdelivr.net/gh/ThatKidGlitchy/chess-engines@main'
   ];
   let premadeCatalog = null, activePremadeId = '';
   try {
@@ -4272,7 +4371,7 @@
     grid.innerHTML = premadeCatalog.map(s => {
       const active = s.id === activePremadeId ? ' active' : '';
       const hay = (s.name || '').toLowerCase();
-      return `<div class="ch-premade-tile${active}" data-id="${esc(s.id)}" data-hay="${esc(hay)}" title="${esc(s.name)} — ${esc(s.author || 'unknown')} (${esc(s.license || '—')})"><img src="${s.thumb}" alt="" decoding="async"><div class="ch-premade-name">${esc(s.name)}</div></div>`;
+      return `<div class="ch-premade-tile${active}" data-id="${esc(s.id)}" data-hay="${esc(hay)}" title="${esc(s.name)} — ${esc(s.author || 'unknown')} (${esc(s.license || '—')})"><img src="${esc(s.thumb)}" alt="" decoding="async"><div class="ch-premade-name">${esc(s.name)}</div></div>`;
     }).join('');
     grid.querySelectorAll('.ch-premade-tile').forEach(tile => {
       tile.onclick = () => applyPremade(tile.dataset.id);
@@ -4341,7 +4440,11 @@
       buildPremadeGrid();
     } catch (e) {
       const grid = panel.querySelector('#ch-premade-grid');
-      if (grid) grid.innerHTML = '<div class="ch-premade-empty" style="grid-column:1/-1;text-align:center;color:#e07040;font-size:11px;padding:20px 0;">Failed to load catalog.<br><span style="color:rgba(255,255,255,0.4);">' + String(e.message || e) + '</span></div>';
+      if (grid) {
+        grid.innerHTML = '<div class="ch-premade-empty" style="grid-column:1/-1;text-align:center;color:#e07040;font-size:11px;padding:20px 0;">Failed to load catalog.<br><span class="ch-premade-err" style="color:rgba(255,255,255,0.4);"></span></div>';
+        const msgEl = grid.querySelector('.ch-premade-err');
+        if (msgEl) msgEl.textContent = String(e && e.message || e);
+      }
     }
   }
   async function applyPremade(id) {
@@ -4403,7 +4506,7 @@
     grid.innerHTML = boardCatalog.map(b => {
       const active = b.id === activeBoardId ? ' active' : '';
       const hay = (b.name || '').toLowerCase();
-      return `<div class="ch-premade-tile${active}" data-id="${esc(b.id)}" data-hay="${esc(hay)}" title="${esc(b.name)} — ${esc(b.author || 'NikAgs')} (${esc(b.license || 'MIT')})"><img src="${b.thumb}" alt="" decoding="async"><div class="ch-premade-name">${esc(b.name)}</div></div>`;
+      return `<div class="ch-premade-tile${active}" data-id="${esc(b.id)}" data-hay="${esc(hay)}" title="${esc(b.name)} — ${esc(b.author || 'NikAgs')} (${esc(b.license || 'MIT')})"><img src="${esc(b.thumb)}" alt="" decoding="async"><div class="ch-premade-name">${esc(b.name)}</div></div>`;
     }).join('');
     grid.querySelectorAll('.ch-premade-tile').forEach(tile => {
       tile.onclick = () => applyBoard(tile.dataset.id);
@@ -4444,7 +4547,11 @@
       buildBoardGrid();
     } catch (e) {
       const grid = panel.querySelector('#ch-board-grid');
-      if (grid) grid.innerHTML = '<div class="ch-premade-empty" style="grid-column:1/-1;text-align:center;color:#e07040;font-size:11px;padding:20px 0;">Failed to load boards catalog.<br><span style="color:rgba(255,255,255,0.4);">' + String(e.message || e) + '</span></div>';
+      if (grid) {
+        grid.innerHTML = '<div class="ch-premade-empty" style="grid-column:1/-1;text-align:center;color:#e07040;font-size:11px;padding:20px 0;">Failed to load boards catalog.<br><span class="ch-premade-err" style="color:rgba(255,255,255,0.4);"></span></div>';
+        const msgEl = grid.querySelector('.ch-premade-err');
+        if (msgEl) msgEl.textContent = String(e && e.message || e);
+      }
     }
   }
   async function applyBoard(id) {
@@ -4521,7 +4628,7 @@
     if (_thinkShowTimer) { clearTimeout(_thinkShowTimer); _thinkShowTimer = null; }
     if (thinkingEl) thinkingEl.classList.remove('active');
   }
-  panel.querySelector('#ch-close').onclick = () => wrap.classList.remove('visible');
+  panel.querySelector('#ch-close').onclick = () => { wrap.classList.remove('visible'); saveSettings(); };
   let ox = window.innerWidth - 80, oy = 80, dragging = false, dragMoved = false, sx = 0, sy = 0;
   function setPos() {
     bubble.style.transform = `translate3d(${ox}px,${oy}px,0)`;
@@ -4559,6 +4666,7 @@
       wrap.classList.toggle('visible');
       positionPanel();
       renderStreamer();
+      saveSettings();
     } else saveSettings();
   }
   document.addEventListener('mouseup', bubbleUp);
@@ -4714,10 +4822,7 @@
       }
       grid.innerHTML = rows.map(t => {
         const active = t.id === activeTheme ? ' active' : '';
-        const bg = t.swatch.startsWith('#') || t.swatch.startsWith('rgb') || t.swatch.startsWith('linear-gradient')
-          ? `background:${t.swatch};`
-          : `background:${t.swatch};`;
-        return `<div class="ch-theme-tile${active}" data-theme="${esc(t.id)}" title="${esc(t.name)}" style="${bg}"><span class="ch-theme-name" style="color:${esc(t.label)};">${esc(t.name)}</span></div>`;
+        return `<div class="ch-theme-tile${active}" data-theme="${esc(t.id)}" title="${esc(t.name)}"><div class="ch-theme-swatch" style="background:${t.swatch};"></div><span class="ch-theme-name">${esc(t.name)}</span></div>`;
       }).join('');
       grid.querySelectorAll('.ch-theme-tile').forEach(tile => {
         tile.onclick = () => {
@@ -4767,16 +4872,6 @@
   const FEEDBACK_URL = 'https://forms.gle/VBPyucwdNHCQHyMU6';
   const feedbackLink = panel.querySelector('#ch-feedback');
   if (feedbackLink) feedbackLink.href = FEEDBACK_URL;
-  const resetBindsBtn = panel.querySelector('#ch-reset-binds');
-  if (resetBindsBtn) resetBindsBtn.onclick = () => {
-    Object.keys(binds).forEach(k => {
-      binds[k] = null;
-    });
-    panel.querySelectorAll('.ch-keybind[data-bind]').forEach(el => {
-      el.textContent = t('pressKeys');
-    });
-    saveSettings();
-  };
   const persistToggle = panel.querySelector('#ch-persist');
   persistToggle.checked = persistSettings;
   persistToggle.onchange = e => {
@@ -5719,7 +5814,7 @@
 
   function clearCoachFeed() {
     if (!aiChatEl) return;
-    aiChatEl.innerHTML = '<div id="ch-ai-empty" data-i18n="coachEmpty" style="margin:auto;text-align:center;color:rgba(255,255,255,0.35);font-size:11px;font-style:italic;line-height:1.5;padding:12px;">' + t('coachEmpty') + '</div>';
+    aiChatEl.innerHTML = '<div id="ch-ai-empty" data-i18n="coachEmpty" style="margin:auto;text-align:center;color:rgba(255,255,255,0.35);font-size:11px;font-style:italic;line-height:1.5;padding:12px;">' + tEsc('coachEmpty') + '</div>';
   }
   window.__chClearCoachFeed = clearCoachFeed;
   const aiClearBtn = panel.querySelector('#ch-ai-clear');
@@ -5786,10 +5881,12 @@
       name: v.name,
       label: `${v.name} (${v.lang})`
     })));
+    const _esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
     voiceList.innerHTML = items.map(it => {
-      const safe = it.name.replace(/"/g, '&quot;');
       const active = it.name === VOICE_NAME ? 'background:rgba(129,182,76,0.15);' : '';
-      return `<div class="ch-voice-item" data-name="${safe}" title="${it.label.replace(/"/g, '&quot;')}" style="padding:7px 10px;font-size:11.5px;line-height:1.3;color:#fff;cursor:pointer;word-break:break-word;${active}">${it.label}</div>`;
+      const safeName = _esc(it.name);
+      const safeLabel = _esc(it.label);
+      return `<div class="ch-voice-item" data-name="${safeName}" title="${safeLabel}" style="padding:7px 10px;font-size:11.5px;line-height:1.3;color:#fff;cursor:pointer;word-break:break-word;${active}">${safeLabel}</div>`;
     }).join('');
     voiceList.querySelectorAll('.ch-voice-item').forEach(el => {
       el.onmouseenter = () => {
@@ -5954,284 +6051,6 @@
       tick();
     }
   }
-  const binds = {
-    hide: null,
-    arrow: null,
-    hidden: null,
-    auto: null,
-    delay: null,
-    opponent: null,
-    eval: null,
-    voice: null,
-    voiceRepeat: null,
-    analyze: null,
-    streamer: null,
-    streamerCenter: null
-  };
-  let recordingBind = null;
-  let recordingHeldMods = null;
-  const KEY_NAMES = {
-    ' ': 'Space',
-    ArrowUp: 'Up',
-    ArrowDown: 'Down',
-    ArrowLeft: 'Left',
-    ArrowRight: 'Right',
-    Backspace: 'Backspace',
-    Delete: 'Delete',
-    Enter: 'Enter',
-    Tab: 'Tab',
-    CapsLock: 'CapsLock',
-    Insert: 'Insert',
-    Home: 'Home',
-    End: 'End',
-    PageUp: 'PgUp',
-    PageDown: 'PgDn'
-  };
-  const MODS = new Set([ 'Control', 'Shift', 'Alt', 'Meta' ]);
-  function prettyKey(key) {
-    if (KEY_NAMES[key]) return KEY_NAMES[key];
-    if (key.length === 1) return key.toUpperCase();
-    return key;
-  }
-  function liveLabel(e) {
-    const parts = [];
-    if (e.ctrlKey) parts.push('Ctrl');
-    if (e.altKey) parts.push('Alt');
-    if (e.shiftKey) parts.push('Shift');
-    if (e.metaKey) parts.push('Win');
-    if (!MODS.has(e.key)) parts.push(prettyKey(e.key));
-    return parts.join('+') || t('pressKeys');
-  }
-  function keyLabel(k) {
-    if (!k) return t('pressKeys');
-    const parts = [];
-    if (k.ctrl) parts.push('Ctrl');
-    if (k.alt) parts.push('Alt');
-    if (k.shift) parts.push('Shift');
-    if (k.meta) parts.push('Win');
-    if (k.key) parts.push(prettyKey(k.key));
-    return parts.join('+') || t('pressKeys');
-  }
-  function matchesKey(e, k) {
-    if (!k) return false;
-    if (k.key) {
-      return e.ctrlKey === !!k.ctrl && e.altKey === !!k.alt && e.shiftKey === !!k.shift && e.metaKey === !!k.meta && e.key.toLowerCase() === k.key.toLowerCase();
-    }
-    return false;
-  }
-  function bindFingerprint(k) {
-    if (!k) return '';
-    const parts = [];
-    if (k.ctrl) parts.push('c');
-    if (k.alt) parts.push('a');
-    if (k.shift) parts.push('s');
-    if (k.meta) parts.push('m');
-    if (k.key) parts.push(k.key.toLowerCase());
-    return parts.join('|');
-  }
-  function cancelRecording() {
-    if (!recordingBind) return;
-    recordingBind.el.textContent = keyLabel(binds[recordingBind.name]);
-    recordingBind.el.classList.remove('recording');
-    recordingBind = null;
-  }
-  function commitBind(newKey) {
-    const name = recordingBind.name;
-    const fp = bindFingerprint(newKey);
-    for (const [other, k] of Object.entries(binds)) {
-      if (other !== name && k && bindFingerprint(k) === fp) {
-        binds[other] = null;
-        const otherEl = panel.querySelector(`.ch-keybind[data-bind="${other}"]`);
-        if (otherEl) otherEl.textContent = t('pressKeys');
-      }
-    }
-    binds[name] = newKey;
-    recordingBind.el.textContent = keyLabel(newKey);
-    recordingBind.el.classList.remove('recording');
-    recordingBind = null;
-    saveSettings();
-  }
-  panel.querySelectorAll('.ch-keybind[data-bind]').forEach(el => {
-    el.onclick = ev => {
-      ev.stopPropagation();
-      if (recordingBind && recordingBind.el === el) {
-        cancelRecording();
-        return;
-      }
-      cancelRecording();
-      recordingBind = {
-        name: el.dataset.bind,
-        el
-      };
-      el.textContent = t('pressKeys');
-      el.classList.add('recording');
-    };
-  });
-  document.addEventListener('click', e => {
-    if (recordingBind && !e.target.closest('.ch-keybind')) cancelRecording();
-  });
-  function toggleBind(name) {
-    const map = {
-      arrow: '#ch-arrow',
-      hidden: '#ch-hidden',
-      auto: '#ch-auto',
-      delay: '#ch-delay-toggle',
-      opponent: '#ch-opponent',
-      eval: '#ch-eval',
-      voice: '#ch-voice',
-      streamer: '#ch-streamer'
-    };
-    const cb = panel.querySelector(map[name]);
-    if (!cb) return;
-    cb.checked = !cb.checked;
-    cb.dispatchEvent(new Event('change'));
-  }
-  let soloModKey = null;
-  let soloModTime = 0;
-  function matchModOnly(e, k) {
-    if (!k || k.key) return false;
-    return !!k.ctrl === (e.key === 'Control') && !!k.alt === (e.key === 'Alt') && !!k.shift === (e.key === 'Shift') && !!k.meta === (e.key === 'Meta');
-  }
-  function fireModBind(name) {
-    if (name === 'hide') {
-      toggleUI();
-      return true;
-    }
-    if (name === 'voiceRepeat') {
-      sayOnce();
-      return true;
-    }
-    if (name === 'analyze') {
-      panel.querySelector('#ch-analyze').click();
-      return true;
-    }
-    if (name === 'streamerCenter') {
-      panel.querySelector('#ch-streamer-reset').click();
-      return true;
-    }
-    toggleBind(name);
-    return true;
-  }
-  document.addEventListener('keydown', e => {
-    if (recordingBind) {
-      if (e.key === 'Escape') {
-        cancelRecording();
-        return;
-      }
-      e.preventDefault();
-      e.stopPropagation();
-      recordingBind.el.textContent = liveLabel(e);
-      if (MODS.has(e.key)) {
-        recordingHeldMods = {
-          ctrl: e.ctrlKey || e.key === 'Control',
-          alt: e.altKey || e.key === 'Alt',
-          shift: e.shiftKey || e.key === 'Shift',
-          meta: e.metaKey || e.key === 'Meta',
-          key: null
-        };
-      } else {
-        recordingHeldMods = null;
-        commitBind({
-          ctrl: e.ctrlKey,
-          shift: e.shiftKey,
-          alt: e.altKey,
-          meta: e.metaKey,
-          key: e.key
-        });
-      }
-      return;
-    }
-    if (MODS.has(e.key)) {
-      soloModKey = e.key;
-      soloModTime = Date.now();
-    } else {
-      soloModKey = null;
-    }
-    if (matchesKey(e, binds.hide)) {
-      e.preventDefault();
-      toggleUI();
-      return;
-    }
-    if (matchesKey(e, binds.arrow)) {
-      e.preventDefault();
-      toggleBind('arrow');
-      return;
-    }
-    if (matchesKey(e, binds.hidden)) {
-      e.preventDefault();
-      toggleBind('hidden');
-      return;
-    }
-    if (matchesKey(e, binds.auto)) {
-      e.preventDefault();
-      toggleBind('auto');
-      return;
-    }
-    if (matchesKey(e, binds.delay)) {
-      e.preventDefault();
-      toggleBind('delay');
-      return;
-    }
-    if (matchesKey(e, binds.opponent)) {
-      e.preventDefault();
-      toggleBind('opponent');
-      return;
-    }
-    if (matchesKey(e, binds.eval)) {
-      e.preventDefault();
-      toggleBind('eval');
-      return;
-    }
-    if (matchesKey(e, binds.voice)) {
-      e.preventDefault();
-      toggleBind('voice');
-      return;
-    }
-    if (matchesKey(e, binds.voiceRepeat)) {
-      e.preventDefault();
-      sayOnce();
-      return;
-    }
-    if (matchesKey(e, binds.streamer)) {
-      e.preventDefault();
-      toggleBind('streamer');
-      return;
-    }
-    if (matchesKey(e, binds.streamerCenter)) {
-      e.preventDefault();
-      panel.querySelector('#ch-streamer-reset').click();
-      return;
-    }
-    if (matchesKey(e, binds.analyze)) {
-      e.preventDefault();
-      panel.querySelector('#ch-analyze').click();
-      return;
-    }
-  });
-  document.addEventListener('keyup', e => {
-    if (recordingBind && recordingHeldMods) {
-      commitBind(recordingHeldMods);
-      recordingHeldMods = null;
-      return;
-    }
-    if (!MODS.has(e.key) || !soloModKey) return;
-    if (e.key !== soloModKey) {
-      soloModKey = null;
-      return;
-    }
-    if (Date.now() - soloModTime > 1e3) {
-      soloModKey = null;
-      return;
-    }
-    soloModKey = null;
-    for (const name of [ 'hide', 'arrow', 'hidden', 'auto', 'delay', 'opponent', 'eval', 'voice', 'voiceRepeat', 'analyze', 'streamer', 'streamerCenter' ]) {
-      if (matchModOnly(e, binds[name])) {
-        e.preventDefault();
-        fireModBind(name);
-        return;
-      }
-    }
-  });
   const saved = loadSettings();
   if (saved) {
     if (saved.toggles) {
@@ -6352,15 +6171,6 @@
       panel.querySelector('#ch-det-black').style.background = 'rgba(255,255,255,0.06)';
       panel.querySelector('#ch-det-black').style.color = 'rgba(255,255,255,0.5)';
     }
-    if (saved.binds) {
-      for (const [name, val] of Object.entries(saved.binds)) {
-        if (val && binds.hasOwnProperty(name)) {
-          binds[name] = val;
-          const el = panel.querySelector(`.ch-keybind[data-bind="${name}"]`);
-          if (el) el.textContent = keyLabel(val);
-        }
-      }
-    }
     if (saved.bubblePos && typeof saved.bubblePos.x === 'number' && typeof saved.bubblePos.y === 'number') {
       ox = Math.max(0, Math.min(saved.bubblePos.x, innerWidth - 52));
       oy = Math.max(0, Math.min(saved.bubblePos.y, innerHeight - 52));
@@ -6370,13 +6180,12 @@
       panelX = saved.panelPos.x;
       panelY = saved.panelPos.y;
     }
+    if (saved.panelVisible) {
+      wrap.classList.add('visible');
+      positionPanel();
+      renderStreamer();
+    }
     applyDepthCap();
-  }
-  if (uiHidden) {
-    try {
-      const lbl = (binds && binds.hide) ? keyLabel(binds.hide) : 'not set';
-      console.log('%c[Chess Assist] UI is hidden. If you forgot your hide keybind it was: ' + lbl, 'color:#81b64c;font-weight:bold;');
-    } catch {}
   }
   console.log('%c[Chess Assist] loaded v' + CURRENT_VERSION, 'color:#81b64c;font-weight:bold;');
 })();
