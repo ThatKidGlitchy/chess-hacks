@@ -1,4 +1,4 @@
-// Chess Assist v1.5.0 — https://github.com/ThatKidGlitchy/chess-hacks
+// Chess Assist (Mobile) v1.5.0 — https://github.com/ThatKidGlitchy/chess-hacks
 (() => {
   if (window.__chessHelper) return console.warn('already loaded');
   window.__chessHelper = true;
