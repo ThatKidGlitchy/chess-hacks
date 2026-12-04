@@ -2,6 +2,8 @@
 
 Multi-engine assistant for **chess.com and [chesskid.com](https://www.chesskid.com)** with auto-play, best-move arrows, cheat detection, custom skins + boards, whole-site themes, a 16-language UI, and a move explainer that narrates your moves in plain English. 10 engines ship with the script: Stockfish 19 / 18 / 17 / 16 / 11 / 10 / 8, Lozza 11, Garbochess, and p4wn. Desktop and mobile versions included.
 
+> ⚠️ **chess.com is having server issues right now — this is on chess.com's end, not Chess Assist.** If the arrows, eval bar, or the site itself won't load, it's a chess.com outage, not a problem with the extension or the script. Everything works again once their servers are back up.
+
 **Current version: v1.5.0**
 
 **Found a bug or have a suggestion?** [Send feedback via our Google Form](https://forms.gle/VBPyucwdNHCQHyMU6)
